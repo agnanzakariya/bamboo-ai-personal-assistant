@@ -11,9 +11,13 @@ Asisten digital berbentuk panda yang duduk di desktop Windows. Bamboo mengingatk
 - **AI pilihanmu:** LM Studio, Ollama, OpenAI, atau Claude. Tanpa AI, perintah lokal tetap berjalan.
 - **Memori opsional:** catatan Markdown yang bisa dibuka di Obsidian. Mati sejak awal.
 
-## Mengunduh
+## Memasang
 
-[Unduh Bamboo 5.0 untuk Windows](https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip), ekstrak semua isinya ke satu folder, lalu jalankan `Bamboo-5.0.exe`. Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan.
+[Unduh Bamboo untuk Windows](https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/latest/download/Bamboo-Setup.exe), lalu jalankan `Bamboo-Setup.exe`. Bamboo dipasang untuk akun Windows-mu tanpa hak administrator, dan sejak awal menyala setiap kali Windows dimulai. Pilihan itu bisa dimatikan saat memasang atau lewat klik kanan panda.
+
+Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan. Kode SHA-256 ada di [halaman rilis](https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/latest).
+
+Kalau versi 5.0 sedang berjalan, klik kanan pandanya dan pilih Keluar sebelum memasang.
 
 ## Menjalankan dari kode
 
