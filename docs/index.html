@@ -40,7 +40,7 @@ h1 .dot{display:inline-grid;place-items:center;vertical-align:.06em;width:.72em;
 .hero p{font-size:19px;max-width:27em;margin:22px 0 30px}
 .scene{position:relative;padding-bottom:42px}
 .frame{position:relative;width:84%;aspect-ratio:1/.93;border-radius:32px;overflow:hidden;background:radial-gradient(circle at 44% 46%,#ffe9c4 0 36%,#ffd3ae 36.3% 53%,var(--paw) 53.3%)}
-.bar{position:absolute;inset:auto 0 0;height:11%;background:#fff6eee6;display:flex;align-items:center;gap:3%;padding-left:6%}.bar i{height:46%;aspect-ratio:1;border-radius:26%;background:var(--fur)}.bar i:nth-child(2){background:var(--leaf)}.bar i:nth-child(3){background:var(--eye)}.bar i:nth-child(4){background:var(--paw)}
+.bar{position:absolute;inset:auto 0 0;height:11%;background:#fff6eee6}
 .live{position:absolute;left:-3%;bottom:4.4%;width:78%}
 .chat{position:absolute;right:0;bottom:0;width:44%;min-width:236px;background:#fdfdff;border-radius:26px;padding:16px 15px 15px;box-shadow:0 22px 44px -14px #33262b59;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:9px}
 .chat header{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;border-bottom:1px solid #33262b26;padding-bottom:10px;margin-bottom:3px}.chat header img{width:20px}.chat header i{width:8px;height:8px;border-radius:50%;background:#1d9a3c}
@@ -57,10 +57,7 @@ h1 .dot{display:inline-grid;place-items:center;vertical-align:.06em;width:.72em;
 .panda i{display:block}.mir{transform:scaleX(-1);transform-origin:45.45% 50%}
 .hd{transform-origin:48.6% 59%;transform:translateY(2.7%) rotate(-16deg);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 .lid{opacity:0;animation:blink 5.2s infinite}@keyframes blink{0%,95%,100%{opacity:0}96%,98.5%{opacity:1}}
-.sleep{animation:breathe 4s ease-in-out infinite;transform-origin:50% 91%}@keyframes breathe{50%{transform:scaleY(1.012)}}
-.pw{transform-origin:59.4% 59%}
-.eat .pw{transform:translateY(1.9%) rotate(9deg)}.eat .mir .pw{transform:translateY(-4.1%) rotate(21deg)}
-.munch .hd{animation:munch .42s ease-in-out 4}@keyframes munch{50%{transform:translateY(3.5%) rotate(-15deg)}}
+.grin{transition:opacity .15s}.nod .grin{opacity:0}.nod .hd{animation:nod .5s ease-in-out 2}@keyframes nod{50%{transform:translateY(3.6%) rotate(-13deg)}}
 
 
 .sec{padding-block:clamp(84px,9vw,132px) 0}
@@ -98,10 +95,10 @@ details{background:#fff;border-radius:24px;padding:0 26px;margin-bottom:10px}sum
 <div><h1>Kenalan dengan <em>Bamboo</em>!<span class="dot"><svg viewBox="0 0 24 24" fill="#fff6ee" aria-hidden="true"><ellipse cx="12" cy="16" rx="6.2" ry="5.2"/><ellipse cx="4.6" cy="10.6" rx="2.2" ry="2.8"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3"/><ellipse cx="19.4" cy="10.6" rx="2.2" ry="2.8"/></svg></span></h1>
 <p>Panda kecil yang duduk di desktop Windows. Ia mengingatkan, membuka aplikasi, dan siap diajak ngobrol kapan saja.</p>
 <div class="pill"><span><svg width="19" height="19" viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zM10 0h9v9h-9zM0 10h9v9H0zM10 10h9v9h-9z"/></svg>Windows 10 dan 11</span><a class="btn" href="#pasang">Pasang Bamboo</a></div></div>
-<div class="scene"><div class="frame"><div class="bar"><i></i><i></i></div></div>
+<div class="scene"><div class="frame"><div class="bar"></div></div>
 <div class="live" id="hero"></div>
 <svg class="falling" viewBox="0 0 90 110" fill="#33262b" aria-hidden="true"><path d="M8 40Q30 4 62 10Q50 42 8 40Z"/><path d="M50 70Q58 44 84 44Q82 70 50 70Z"/><path d="M18 100Q14 76 36 66Q44 90 18 100Z"/></svg>
-<div class="chip c1" style="left:-7%;top:9%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Rapat tim, 09.00</div><div class="chip eyed c2" style="left:-6%;bottom:29%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg>Notepad terbuka</div>
+<div class="chip c1" style="left:-7%;top:9%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Rapat tim, 09.00</div><div class="chip eyed c2" style="left:-4%;bottom:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg>Notepad terbuka</div>
 <div class="chat" aria-label="Contoh obrolan dengan Bamboo"><header><img src="img/sprout.svg" alt="">Bamboo<i></i></header><blockquote id="hai" aria-live="polite">Hai! 👋 Gimana harimu?</blockquote><q>Ingatkan jam 9 rapat tim</q><blockquote>Siap! Aku ingatkan pukul 09.00.</blockquote><footer>Ketik pesan...<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0f6b4a"/><path d="M10 10l15 7-15 7 3-7zM13 17h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></footer></div></div>
 </div></header>
 <main>
@@ -137,15 +134,15 @@ details{background:#fff;border-radius:24px;padding:0 26px;margin-bottom:10px}sum
 <script>
 {
 const im=(n,c='')=>`<img class="${c}" src="img/${n}.webp" alt="">`,svg=x=>`<svg viewBox="0 0 1254 1254">${x}</svg>`;
-const stick=`<g transform="translate(572 925) rotate(-7)"><path d="M16 106Q40 58 124 66Q104 102 16 106Z" fill="#aedc3a" stroke="#2a1b1e" stroke-width="8" stroke-linejoin="round"/><path d="M-21-312H21V140H-21Z" fill="#92c635"/><path d="M-17 90H17M-17-2H17M-17-94H17M-17-186H17M-17-278H17" stroke="#548620" stroke-width="7"/><path d="M-21-312H21V140H-21Z" fill="none" stroke="#2a1b1e" stroke-width="8" stroke-linejoin="round"/></g>`;
+// Mulut tersenyum tertutup, sama dengan pose duduk di aplikasinya. Saat diklik, mulutnya terbuka.
+const grin=svg('<g transform="translate(591 484) rotate(16)"><g fill="#fdeadc"><ellipse cx="9" cy="78" rx="62" ry="64"/><circle cx="-44" cy="34" r="13.5"/><circle cx="51" cy="30" r="13.5"/></g><path d="M-36 40C-30 66 4 66 9 40C14 66 48 66 54 40" fill="none" stroke="#2a1b1e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>').replace('<svg','<svg class="grin"');
 const lids=svg([[479,420,77,96,18],[743,497,81,104,-3]].map(([x,y,a,b,t])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})" fill="#463137"/><path d="M${x-48} ${y+4}Q${x} ${y+44} ${x+48} ${y+4}" transform="rotate(16 ${x} ${y})" fill="none" stroke="#fdeadc" stroke-width="13" stroke-linecap="round"/>`).join('')).replace('<svg','<svg class="lid"');
 const box=document.getElementById('hero'),hai=document.getElementById('hai');
-box.innerHTML=`<button class="panda eat" aria-label="Bamboo sedang makan bambu, klik untuk menyapa">${im('torso')}${svg(stick)}<i>${im('paw','pw')}</i><i class="mir">${im('paw','pw')}</i><i class="hd">${im('eyes')}<i class="ir">${im('iris0')}${im('iris1')}</i>${im('head')}${lids}</i>${svg(`<clipPath id="chin"><path d="M0 0H1254V800H0Z"/></clipPath><g clip-path="url(#chin)">${stick}</g>`)}</button>`;
-const p=box.firstChild,iris=p.querySelector('.ir'),says=['Kriuk! Mau satu ruas juga?','Enak, lho. 🎋','Hai! 👋 Gimana harimu?'];let n=0;
+box.innerHTML=`<button class="panda" aria-label="Bamboo duduk tegak, klik untuk menyapa">${im('torso')}${im('paw')}<i class="mir">${im('paw')}</i><i class="hd">${im('eyes')}<i class="ir">${im('iris0')}${im('iris1')}</i>${im('head')}${lids}${grin}</i></button>`;
+const p=box.firstChild,iris=p.querySelector('.ir'),says=['Halo! Aku Bamboo.','Mau mulai dari mana?','Hai! 👋 Gimana harimu?'];let n=0;
 // Tampilkan panda setelah semua lapisannya siap. Kalau ada yang gagal dimuat, pakai gambar utuhnya.
-p.style.opacity=0;Promise.all([...p.querySelectorAll('img')].map(i=>i.decode())).catch(()=>{p.innerHTML=im('pose-eat')}).then(()=>{p.style.transition='opacity .3s';p.style.opacity=1});
-const munch=()=>{p.classList.remove('munch');void p.offsetWidth;p.classList.add('munch')};setInterval(munch,6500);
-p.onclick=()=>{munch();hai.textContent=says[n++%says.length]};
+p.style.opacity=0;Promise.all([...p.querySelectorAll('img')].map(i=>i.decode())).catch(()=>{p.innerHTML=im('pose-calm')}).then(()=>{p.style.transition='opacity .3s';p.style.opacity=1});
+let rest;p.onclick=()=>{p.classList.remove('nod');void p.offsetWidth;p.classList.add('nod');clearTimeout(rest);rest=setTimeout(()=>p.classList.remove('nod'),2200);hai.textContent=says[n++%says.length]};
 addEventListener('pointermove',e=>{if(!iris.isConnected)return;const r=p.getBoundingClientRect();let x=(e.clientX-r.left-r.width*.47)/(r.width*.7),y=(e.clientY-r.top-r.height*.4)/(r.height*.7);const f=Math.max(1,Math.hypot(x,y)),a=.279;x/=f;y/=f;iris.style.transform=`translate(${(x*Math.cos(a)-y*Math.sin(a))*1.5}%,${(x*Math.sin(a)+y*Math.cos(a))*1.35}%)`},{passive:true});
 }
 </script>
