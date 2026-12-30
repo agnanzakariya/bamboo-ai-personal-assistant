@@ -71,7 +71,7 @@ partial class Pet
     }
     void welcome()
     {
-        append("Bamboo", "Hai, " + nickname() + "! 👋\nGimana harimu?");
+        append("Bamboo", "Hai" + called() + "! 👋\nGimana harimu?");
         chat.Offer(new Chip("coffee", "Lumayan capek, nih"), new Chip(null, "Kamu bisa apa?"));
     }
     void setup()

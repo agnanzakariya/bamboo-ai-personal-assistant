@@ -7,3 +7,4 @@ obj/
 test.txt
 isolated-test/
 .env
+Installer/Output/

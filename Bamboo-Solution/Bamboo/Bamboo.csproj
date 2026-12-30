@@ -8,7 +8,7 @@
     <RootNamespace>Bamboo</RootNamespace>
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
     <LangVersion>9.0</LangVersion>
-    <AssemblyName>Bamboo-5.0</AssemblyName>
+    <AssemblyName>Bamboo</AssemblyName>
     <ApplicationIcon>pet.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <PlatformTarget>AnyCPU</PlatformTarget>

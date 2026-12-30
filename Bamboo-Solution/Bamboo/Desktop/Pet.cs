@@ -107,7 +107,7 @@ partial class Pet : Form
     Pet(bool check)
     {
         test = check;
-        Text = "Bamboo 5.0";
+        Text = "Bamboo 5.1";
         FormBorderStyle = FormBorderStyle.None;
         ShowInTaskbar = false;
         TopMost = true;
@@ -117,7 +117,7 @@ partial class Pet : Form
         home();
         resizePet(size);
         Bounds = new Rectangle((int)x, (int)y, size, size);
-        menu.Items.Add("Bamboo 5.0").Enabled = false;
+        menu.Items.Add("Bamboo 5.1").Enabled = false;
         setup();
         loadMemory();
         loadPreferences();
@@ -354,6 +354,11 @@ partial class Pet : Form
         if (!test)
             RegisterHotKey(Handle, 1, 0x4003, (uint)Keys.B);
         new Thread(loop) { IsBackground = true }.Start();
+        if (!test)
+        {
+            listen("Quit", Close);
+            listen("Open", openChat);
+        }
     }
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
@@ -397,14 +402,64 @@ partial class Pet : Form
                     k.DeleteValue("Bamboo", false);
         }
     }
+    // Pesan dari proses Bamboo lain: installer meminta tutup, ikon yang diklik lagi meminta obrolan dibuka.
+    const string id = "Bamboo.Desktop.Companion";
+    void listen(string name, MethodInvoker action)
+    {
+        var signal = new EventWaitHandle(false, EventResetMode.AutoReset, id + "." + name);
+        ThreadPool.RegisterWaitForSingleObject(signal, delegate
+        {
+            try
+            {
+                if (!stop)
+                    BeginInvoke(action);
+            }
+            catch (InvalidOperationException) { }
+        }, null, -1, false);
+    }
+    static void signalRunning(string name)
+    {
+        EventWaitHandle signal;
+        if (EventWaitHandle.TryOpenExisting(id + "." + name, out signal))
+            using (signal)
+                signal.Set();
+    }
+    static void quitRunning()
+    {
+        // Tunggu sampai prosesnya benar-benar berhenti, karena file EXE terkunci selama masih hidup.
+        int self = Process.GetCurrentProcess().Id;
+        var others = Process.GetProcessesByName("Bamboo");
+        signalRunning("Quit");
+        foreach (var other in others)
+            using (other)
+                try
+                {
+                    if (other.Id != self)
+                        other.WaitForExit(8000);
+                }
+                catch (System.ComponentModel.Win32Exception) { }
+    }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static void run(bool check)
+    {
+        Application.Run(new Pet(check));
+    }
     [STAThread]
     static void Main(string[] args)
     {
+        // --quit dipakai installer dan uninstaller, tanpa memuat DLL lain.
+        if (args.Length > 0 && args[0] == "--quit")
+        {
+            quitRunning();
+            return;
+        }
         SetProcessDPIAware();
         Application.EnableVisualStyles();
         bool check = args.Length > 0 && args[0] == "--test", first;
-        using (new Mutex(true, "Bamboo.Desktop.Companion" + (check ? ".Test" : ""), out first))
+        using (new Mutex(true, id + (check ? ".Test" : ""), out first))
             if (first)
-                Application.Run(new Pet(check));
+                run(check);
+            else if (!check)
+                signalRunning("Open");
     }
 }

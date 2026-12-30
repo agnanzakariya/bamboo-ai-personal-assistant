@@ -109,6 +109,62 @@ public class B
             g.DrawBezier(pen, z[0], z[1], z[2], z[3], z[4], z[5], z[6], z[7]);
     }
 
+    // Tangan depan. Cerminannya menjadi tangan kiri. hold 0 terlipat di perut, 1 menggenggam bambu di dada.
+    static void paw(bool left, float hold, float chew, float alpha)
+    {
+        if (alpha <= .01f)
+            return;
+        var q = g.Save();
+        if (left)
+        {
+            g.TranslateTransform(1140, 0);
+            g.ScaleTransform(-1, 1);
+        }
+        g.TranslateTransform(0, -hold * ((left ? 52 : -24) + 9 * chew));
+        turn(745, 740, hold * (left ? 21 : 9));
+        layer("paw", alpha);
+        // Garis jari muncul saat menggenggam.
+        if (hold > .3f)
+        {
+            var finger = Color.FromArgb((int)(255 * alpha * (hold - .3f) / .7f), 128, 100, 106);
+            curve(finger, 8, 588, 940, 602, 936, 614, 938, 626, 944);
+            curve(finger, 8, 592, 972, 606, 967, 618, 968, 630, 973);
+        }
+        g.Restore(q);
+    }
+    // Ujung atas bambu tetap di mulut, sedangkan batangnya terdorong naik bersama tangan setiap gigitan.
+    static void bamboo(PointF[] stick, float hold, float chew, bool front)
+    {
+        if (hold <= .02f)
+            return;
+        var lips = stick[0];
+        float gx = 572, gy = 925 - 9 * chew, dx = lips.X - gx, dy = lips.Y - gy;
+        float up = (float)Math.Sqrt(dx * dx + dy * dy) * hold, down = 140 * hold;
+        var q = g.Save();
+        if (front)
+            g.SetClip(new RectangleF(0, 0, Canvas, stick[1].Y), CombineMode.Intersect);
+        g.TranslateTransform(gx, gy);
+        g.RotateTransform((float)(Math.Atan2(dy, dx) * 180 / Math.PI) + 90);
+        using (var brush = new SolidBrush(Color.FromArgb(146, 198, 53)))
+        using (var leaf = new SolidBrush(Color.FromArgb(174, 220, 58)))
+        using (var pen = new Pen(ink, 8) { LineJoin = LineJoin.Round })
+        using (var joint = new Pen(Color.FromArgb(84, 134, 32), 7))
+        {
+            using (var path = new GraphicsPath())
+            {
+                path.AddBezier(16, down - 34, 40, down - 82, 92, down - 88, 124, down - 74);
+                path.AddBezier(124, down - 74, 104, down - 38, 56, down - 18, 16, down - 34);
+                g.FillPath(leaf, path);
+                g.DrawPath(pen, path);
+            }
+            g.FillRectangle(brush, -21, -up, 42, up + down);
+            for (float y = down - 50; y > 12 - up; y -= 92)
+                g.DrawLine(joint, -17, y, 17, y);
+            g.DrawRectangle(pen, -21, -up, 42, up + down);
+        }
+        g.Restore(q);
+    }
+
     // time dalam detik, u kemajuan aksi 0..1, x dan y arah kursor -1..1, side 0 duduk tegak sampai 1 menyamping.
     public static void Paint(Graphics canvas, int size, float time, string act, float u, float x, float y, float joy, float lift, float side, bool talk)
     {
@@ -151,26 +207,35 @@ public class B
         turn(448, 768, -(62 * (1 - raised) + raised * (38 - 23 * side + 10 * S(time * 1.9)) - think * 40 * side - mad * 25 - 3 * breath));
         // Badan berganti cepat di tengah gerakan supaya tidak terlihat ganda.
         float swap = Math.Max(0, Math.Min(1, (side - .4f) / .2f));
+        // Saat makan, kedua tangan depan dipakai memegang bambu, juga ketika menyamping.
+        // Kepala menunduk dulu, baru tangan mengambil bambu.
+        swap *= 1 - Math.Max(0, Math.Min(1, (eat - .4f) * 5));
+        float grab = Math.Max(0, Math.Min(1, (eat - .4f) / .6f)), tilt = side * (1 - .8f * eat);
+        grab = grab * grab * (3 - 2 * grab);
+        float nodX = x * 5, nodY = 34 * (1 - tilt) + 5 * breath + sad * 12 + Math.Max(0, sneeze) * 26 + chew * 4 + y * 3;
+        float angle = -16 * (1 - tilt) + 1.2f * S(time / 5) + x * 3 - think * 4 + wave * 2.5f * S(time * .95) + yawn * -4 + sneeze * 5 + sad * 3 + mad * 1.5f * S(time * 6);
+        // Letak mulut dan dagu setelah kepala digerakkan, supaya bambu menyambung dari mulut ke tangan.
+        var stick = new[] { new PointF(581, 566), new PointF(560, 752) };
+        using (var head = new Matrix())
+        {
+            head.Translate(nodX, nodY);
+            head.RotateAt(angle, new PointF(610, 740));
+            head.TransformPoints(stick);
+        }
         float free = Math.Max(swap, Math.Min(1, 2 * Math.Max(raised, mad)));
         layer("arm", free);
         g.Restore(arm);
         if (swap < .99f)
         {
             layer("torso");
-            layer("paw");
-            if (free < .99f)
-            {
-                var left = g.Save();
-                g.TranslateTransform(1140, 0);
-                g.ScaleTransform(-1, 1);
-                layer("paw", 1 - free);
-                g.Restore(left);
-            }
+            bamboo(stick, grab, chew, false);
+            paw(false, grab, chew, 1);
+            paw(true, grab, chew, 1 - free);
         }
         layer("body", swap);
 
-        g.TranslateTransform(x * 5, 34 * (1 - side) + 5 * breath + sad * 12 + Math.Max(0, sneeze) * 26 + chew * 4 + y * 3);
-        float angle = -16 * (1 - side) + 1.2f * S(time / 5) + x * 3 - think * 4 + wave * 2.5f * S(time * .95) + yawn * -4 + sneeze * 5 + sad * 3 + mad * 1.5f * S(time * 6);
+        var bodyFrame = g.Save();
+        g.TranslateTransform(nodX, nodY);
         turn(610, 740, angle);
         // Kepala berlubang di bagian mata, jadi bola mata bergerak di belakangnya dengan tepi tetap halus.
         // Arah pandang diputar balik agar tetap menuju kursor walau kepala miring.
@@ -184,6 +249,9 @@ public class B
         g.Restore(look);
         layer("head");
         face(time, blink, yawn, sneeze, mad, eat, chew, sad, think, happy, wave, talk);
+        g.Restore(bodyFrame);
+        // Bagian atas bambu melewati depan dagu, bagian bawahnya tetap di balik telapak.
+        bamboo(stick, grab, chew, true);
         g.Restore(root);
 
         if (wave + happy > .02f)
@@ -291,23 +359,6 @@ public class B
             {
                 g.RotateTransform(90);
                 curve(Color.FromArgb(235, 70, 74), 13, 12, 46, 14, 20, 20, 14, 46, 12);
-            }
-            g.Restore(q);
-        }
-        if (eat > .02f)
-        {
-            var q = g.Save();
-            g.TranslateTransform(20, 84 + chew * 8);
-            g.RotateTransform(-42);
-            g.ScaleTransform(eat, eat);
-            using (var brush = new SolidBrush(Color.FromArgb(146, 198, 53)))
-            using (var pen = new Pen(ink, 8) { LineJoin = LineJoin.Round })
-            using (var joint = new Pen(Color.FromArgb(201, 232, 88), 9))
-            {
-                g.FillRectangle(brush, -19, 0, 38, 235);
-                g.DrawRectangle(pen, -19, 0, 38, 235);
-                for (int i = 1; i < 4; i++)
-                    g.DrawLine(joint, -14, i * 59, 14, i * 59);
             }
             g.Restore(q);
         }

@@ -1,4 +1,4 @@
-﻿# Bamboo 5.0
+﻿# Bamboo 5.1
 
 Asisten digital berbentuk panda yang tinggal di desktop Windows. Satu project C# untuk .NET Framework 4.8. Panda memakai Windows Forms, sedangkan jendela chat, balon dan dialog memakai WPF. Seluruh antarmuka dibuat lewat kode. Tidak ada berkas Designer. Satu-satunya paket NuGet adalah Anthropic, SDK resmi untuk Claude. Visual Studio memulihkannya otomatis saat build.
 
@@ -21,14 +21,24 @@ msbuild Bamboo.sln /restore /t:Rebuild /p:Configuration=Debug
 msbuild Bamboo.sln /restore /t:Rebuild /p:Configuration=Release
 ```
 
-Output berada di Bamboo/bin/Debug atau Bamboo/bin/Release. Saat mendistribusikan build, sertakan seluruh isi folder tersebut, termasuk berkas DLL dan Bamboo-5.0.exe.config.
+Output berada di Bamboo/bin/Debug atau Bamboo/bin/Release. Untuk membagikan aplikasi, buat installernya.
+
+## Membuat installer
+
+Perlu Inno Setup 6. Dari folder solution:
+
+```powershell
+.\Installer\build.ps1
+```
+
+Hasilnya Installer/Output/Bamboo-Setup.exe. Installer memasang Bamboo untuk pengguna aktif tanpa hak administrator, membuat pintasan di menu Start, dan menyalakan Bamboo saat Windows mulai. Opsi `/VERYSILENT` memasang tanpa jendela.
 
 ## Uji mandiri
 
 ```powershell
 Set-Location .\Bamboo\bin\Release
-.\Bamboo-5.0.exe --test | Out-Null
-.\Bamboo-5.0.exe --test | Out-Null
+.\Bamboo.exe --test | Out-Null
+.\Bamboo.exe --test | Out-Null
 Get-Content .\test.txt
 ```
 

@@ -1,7 +1,7 @@
-﻿BAMBOO 5.0   |   Asisten digital di desktop
-Windows 10/11 · .NET Framework 4.8 · Tanpa tanda tangan digital. Simpan EXE bersama semua DLL di foldernya
+﻿BAMBOO 5.1   |   Asisten digital di desktop
+Windows 10/11 · .NET Framework 4.8 · Tanpa tanda tangan digital. Dipasang per pengguna, tanpa hak administrator
 
-Tutup Bamboo lama lewat menu Keluar, lalu jalankan Bamboo-5.0.exe. Klik panda atau tekan Ctrl+Alt+B untuk membuka chat. Seret untuk memindahkannya. Panda duduk tegak, menyamping setelah diklik, dan tegak lagi setelah 2 menit tanpa kegiatan. Atur AI, Memori dan Bersihkan obrolan ada di tombol titik tiga. Ikon speaker mengatur pembacaan jawaban.
+Jalankan Bamboo-Setup.exe dan ikuti langkahnya. Bamboo langsung menyala setiap kali Windows dimulai. Untuk mematikannya, klik kanan panda lalu hapus centang Jalankan saat Windows mulai. Untuk menghapus Bamboo, buka Pengaturan Windows, Aplikasi, lalu pilih Bamboo. Klik panda atau tekan Ctrl+Alt+B untuk membuka chat. Seret untuk memindahkannya. Panda duduk tegak, menyamping setelah diklik, dan tegak lagi setelah 2 menit tanpa kegiatan. Atur AI, Memori dan Bersihkan obrolan ada di tombol titik tiga. Ikon speaker mengatur pembacaan jawaban.
 
 ASISTEN WINDOWS
 Perintah berikut berjalan lokal, termasuk dalam mode demo.
@@ -14,13 +14,13 @@ Perintah berikut berjalan lokal, termasuk dalam mode demo.
    Cek komputer
    Jam berapa sekarang
    Kamu bisa apa?
-Pengingat disimpan sebagai teks biasa di %LOCALAPPDATA%\Bamboo4\pengingat.txt. Bamboo harus menyala agar pengingat muncul. Pengingat yang terlewat ditampilkan saat Bamboo dibuka lagi. Klik kanan panda lalu pilih Jalankan saat Windows mulai agar Bamboo selalu siap. Perintah hanya dijalankan dari pesanmu, bukan dari jawaban AI.
+Pengingat disimpan sebagai teks biasa di %LOCALAPPDATA%\Bamboo4\pengingat.txt. Bamboo harus menyala agar pengingat muncul. Pengingat yang terlewat ditampilkan saat Bamboo dibuka lagi. Bamboo yang dipasang lewat installer menyala sendiri saat Windows dimulai, jadi selalu siap. Perintah hanya dijalankan dari pesanmu, bukan dari jawaban AI.
 
 MEMORI
 1. Klik titik tiga lalu Memori. Pilih Documents\Bamboo Vault untuk ruang pribadi atau pilih folder utama vault Obsidian yang sudah ada.
 2. Centang Simpan dan baca, lalu Terapkan. Pengaturan lokal disimpan di %LOCALAPPDATA%\Bamboo4\vault.txt. Folder baru dapat dibuka di Obsidian lewat Open folder as vault.
 3. Coba perintah berikut satu per satu.
-   Panggil saya Mas Agnan
+   Panggil saya Budi
    Ingat bahwa saya suka jawaban singkat
    /ingat Saya sedang mengembangkan Bamboo
    /cari Bamboo

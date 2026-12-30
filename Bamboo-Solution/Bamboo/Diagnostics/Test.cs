@@ -124,7 +124,9 @@ partial class Pet
         }
         string root = Path.Combine(Environment.CurrentDirectory, "isolated-test", "Vault-" + Guid.NewGuid().ToString("N"));
         configure(root, true, false);
+        Verify(called() == "" && demo("halo") == "[dadah] Halo! Aku Bamboo.", "greeting without name");
         local("panggil saya Mas Uji");
+        Verify(demo("halo") == "[dadah] Halo, Mas Uji! Aku Bamboo.", "greeting with name");
         Verify(nickname() == "Mas Uji", "nickname");
         local("saya sedang fokus");
         Verify(mood == "fokus", "focus");

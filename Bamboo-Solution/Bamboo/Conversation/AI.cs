@@ -41,7 +41,7 @@ partial class Pet
     {
         if (provider == 0)
             return demo(t);
-        string system = "Kamu Bamboo, panda asisten desktop Agnan. Jawab hangat, ringkas, akurat dalam bahasa pengguna, default Indonesia. Gunakan teks biasa. Kamu sendiri tidak bisa menjalankan aksi atau membaca file. Aplikasi menjalankan perintah pengguna seperti “ingatkan 10 menit lagi untuk minum”, “buka notepad”, “cari resep di google” dan “cek komputer”. Jika diminta aksi seperti itu, sarankan kalimatnya dan jangan mengaku sudah melakukannya. Awali dengan satu tag ekspresi sesuai isi: [senang], [sedih] untuk empati, [gemas] hanya untuk candaan, [dadah], [pikir], [makan], [bersin], [menguap], atau [diam]. Usahakan kurang dari 220 karakter kecuali diminta detail." + instructions();
+        string system = "Kamu Bamboo, panda asisten desktop. Jawab hangat, ringkas, akurat dalam bahasa pengguna, default Indonesia. Gunakan teks biasa. Kamu sendiri tidak bisa menjalankan aksi atau membaca file. Aplikasi menjalankan perintah pengguna seperti “ingatkan 10 menit lagi untuk minum”, “buka notepad”, “cari resep di google” dan “cek komputer”. Jika diminta aksi seperti itu, sarankan kalimatnya dan jangan mengaku sudah melakukannya. Awali dengan satu tag ekspresi sesuai isi: [senang], [sedih] untuk empati, [gemas] hanya untuk candaan, [dadah], [pikir], [makan], [bersin], [menguap], atau [diam]. Usahakan kurang dari 220 karakter kecuali diminta detail." + instructions();
         if (provider == 4)
         {
             var turns = new List<string>();
@@ -94,15 +94,15 @@ partial class Pet
         if (Regex.IsMatch(a, "bersin|sneeze"))
             return "[bersin] Ha... hacii! Sepertinya ada serbuk bambu di hidungku.";
         if (Regex.IsMatch(a, "makan|lapar|bambu|hungry"))
-            return "[makan] Kriuk! Mau satu ruas juga, Agnan?";
+            return "[makan] Kriuk! Mau satu ruas juga" + called() + "?";
         if (Regex.IsMatch(a, "menguap|ngantuk|tidur|yawn"))
             return "[menguap] Huaaah... aku istirahat sebentar di sini, ya.";
         if (Regex.IsMatch(a, "sedih|lelah|capek|sad"))
             return "[sedih] Wah, hari yang panjang ya.\nMau cerita atau istirahat dulu?";
         if (Regex.IsMatch(a, "dadah|bye|wave"))
-            return "[dadah] Sampai nanti, Agnan! 👋";
+            return "[dadah] Sampai nanti" + called() + "! 👋";
         if (Regex.IsMatch(a, "halo|hai|hello|pagi"))
-            return "[dadah] Halo, Agnan! Aku Bamboo.";
+            return "[dadah] Halo" + called() + "! Aku Bamboo.";
         if (a.Contains("jam"))
             return "[senang] Sekarang pukul " + DateTime.Now.ToString("HH.mm") + ".";
         return "[pikir] Aku masih dalam mode demo, jadi belum bisa ngobrol bebas. Hubungkan AI dulu, atau tanya “kamu bisa apa”.";
@@ -111,8 +111,6 @@ partial class Pet
     {
         var m = Regex.Match(raw, @"^\[(diam|dadah|senang|sedih|gemas|pikir|bersin|makan|menguap)\]\s*", RegexOptions.IgnoreCase);
         string text = raw.Substring(m.Length).Trim();
-        if (provider == 0 && book.Active)
-            text = text.Replace("Agnan", nickname());
         if (text.Length == 0)
             text = "Boleh ulangi pertanyaannya?";
         string a = m.Success ? m.Groups[1].Value.ToLowerInvariant() : Regex.IsMatch(text, "maaf|sedih|prihatin", RegexOptions.IgnoreCase) ? "sedih" : text.Contains("!") ? "senang" : "diam";
