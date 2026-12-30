@@ -9,112 +9,140 @@
 <meta property="og:description" content="Panda kecil di desktop yang mengingatkan, membuka aplikasi, dan menemani ngobrol.">
 <meta property="og:image" content="https://agnanzakariya.github.io/bamboo-ai-personal-assistant/img/preview.png">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#eef6cf">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
-/* Warna diambil dari karakternya: telapak kaki, bulu gelap, daun, dan krem wajah. */
-:root{color-scheme:light;--paw:#ffd2ab;--fur:#38282d;--soft:#6b575c;--leaf:#0b6b4f;--cream:#fff6ec;--line:#eaded6}
+/* Satu hari di kebun bambu: pagi di atas, malam di bawah. */
+:root{color-scheme:light;--ink:#1d3a2a;--soft:#46604f;--green:#17643f;--dawn:#eef6cf;--noon:#fff4cf;--dusk:#ffc9a3;--night:#0f2f33;--round:"Fredoka","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--fur);font:17px/1.6 "Nunito Sans","Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(30px,3.4vw,42px)}h3{font-size:21px}
-p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
-.in{width:min(1120px,100% - 40px);margin:auto}
-.band{padding-block:clamp(72px,9vw,128px)}
-.lead{color:var(--soft);margin-top:14px;max-width:54ch}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Nunito Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--round);font-weight:600;line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,min(5.4vw,9.6vh),84px)}h2{font-size:clamp(33px,4.4vw,58px)}h3{font-size:24px;letter-spacing:0}
+p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}img{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.in{width:min(1100px,100% - 40px);margin:auto;position:relative}
+.btn{display:inline-block;font:600 19px/1 var(--round);background:var(--green);color:#fff;text-decoration:none;padding:19px 32px;border-radius:40px;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
 
-.hero{background:var(--paw);overflow:hidden}
-nav{display:flex;align-items:center;gap:30px;padding-block:22px;font-weight:600}
-nav b{font:700 26px/1 "Baloo 2",sans-serif;display:flex;gap:9px;align-items:center;margin-right:auto}
-nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;min-height:min(620px,78vh)}
-.words{align-self:center;padding-block:40px 72px}
-.words p{font-size:20px;line-height:1.55;margin:20px 0 32px;max-width:40ch}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;font-weight:700}
-.main{background:var(--leaf);color:#fff;text-decoration:none;padding:15px 28px;border-radius:32px}.main:hover{background:#08553f}
-.small{font-size:15px;color:#604a45;margin-top:18px}
-.seat{display:flex;flex-direction:column;align-items:center}
-.talk{position:relative;background:#fff;border-radius:28px;padding:18px 26px;font-size:19px;line-height:1.45;font-weight:600;text-align:center;white-space:pre-line;max-width:370px;margin-bottom:-22px;z-index:1}
-.talk:after{content:"";position:absolute;left:50%;bottom:-15px;margin-left:-13px;border:solid transparent;border-width:16px 13px 0;border-top-color:#fff}
-#panda{width:min(470px,100%);aspect-ratio:1;position:relative;border:0;background:none;padding:0;margin-bottom:-7.2%;border-radius:40%}
-#panda img,#panda span{position:absolute;inset:0;width:100%;height:100%}
-#head{transform-origin:48.6% 59%;transform:translateY(2.7%) rotate(-16deg);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-#arm{transform-origin:35.7% 61.2%;transform:rotate(-62deg);opacity:0;transition:transform .45s,opacity .12s}
-#paw2{transform-origin:45.45% 50%;transform:scaleX(-1)}#body{opacity:0}
-.side #head{transform:none}.side #arm{transform:rotate(-12deg);opacity:1}.side #body{opacity:1}.side #paw2,.side #paw,.side #torso{opacity:0}
+/* Pagi */
+.dawn{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fffbe0 0,#f6f8d2 26%,#dcecb0 62%,#c9e198 100%);min-height:max(740px,100svh);display:flex;flex-direction:column}
+.grove{position:absolute;top:0;height:100%;width:auto;pointer-events:none}.grove.r{right:0;transform:scaleX(-1)}
+.ground{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(120px,20vh,190px)}
+nav{position:relative;z-index:3;display:flex;justify-content:center;padding-top:20px}
+nav div{display:flex;align-items:center;gap:4px 26px;background:#fffef2;border-radius:40px;padding:9px 26px 9px 18px;font-weight:700;font-size:16px}
+nav b{font:600 23px/1 var(--round);display:flex;gap:7px;align-items:center;margin-right:10px}nav a{text-decoration:none;padding:7px 0}nav a:hover{text-decoration:underline}
+.head{position:relative;z-index:2;text-align:center;padding:clamp(26px,4.6vh,56px) 20px 0}
+.head h1{max-width:8.6em;margin:auto}.head p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:29em;margin:14px auto 22px;color:#2c4a38}
+.sit{position:relative;z-index:2;margin:auto auto clamp(26px,5vh,48px);width:clamp(290px,44vh,460px)}.sit:before,.rest:before{content:"";position:absolute;left:14%;right:22%;bottom:5.5%;height:9%;border-radius:50%;background:#2f6b2c80}.rest:before{background:#061c1f99}
+.say{position:absolute;background:#fff;border-radius:26px;padding:14px 22px;font:600 19px/1.35 var(--round);white-space:pre-line;text-align:center}
+.sit .say{left:92%;top:12%;width:max-content;max-width:260px}.sit .say:after{content:"";position:absolute;left:-14px;top:58%;border:solid transparent;border-width:9px 18px 9px 0;border-right-color:#fff}
 
-.try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 88px;align-items:center}
-.list{margin-top:28px;border-top:1px solid var(--line)}
-.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;font-weight:600}
-.list button:hover{color:var(--leaf)}.list [aria-pressed=true]{color:var(--leaf);font-weight:700}
-.chat{background:var(--cream);border-radius:32px;padding:22px 26px 26px;min-height:390px;display:flex;flex-direction:column}
-.chat header{display:flex;gap:9px;align-items:center;font:700 21px/1 "Baloo 2",sans-serif;padding-bottom:16px;border-bottom:1px solid var(--line)}
-#log{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:22px}
-#log p{white-space:pre-line;background:#fff;border-radius:22px;padding:12px 20px;max-width:88%;align-self:flex-start}
-#log .me{background:var(--leaf);color:#fff;align-self:flex-end}
-.note{font-size:14px;color:var(--soft)}
+/* Panda dirakit dari lapisan yang sama dengan aplikasinya. */
+.panda{display:block;position:relative;width:100%;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;border-radius:40%;color:var(--ink)}
+.panda *{position:absolute;inset:0;width:100%;height:100%}
+.panda i{display:block}.mir{transform:scaleX(-1);transform-origin:45.45% 50%}
+.hd{transform-origin:48.6% 59%;transform:translateY(2.7%) rotate(-16deg);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.lid{opacity:0;animation:blink 5.2s infinite}@keyframes blink{0%,95%,100%{opacity:0}96%,98.5%{opacity:1}}
+.sleep .lid{opacity:1;animation:none}.sleep .hd{transform:translateY(4.2%) rotate(-13deg)}
+.sleep{animation:breathe 4s ease-in-out infinite;transform-origin:50% 91%}@keyframes breathe{50%{transform:scaleY(1.012)}}
+.pw{transform-origin:59.4% 59%}
+.eat .pw{transform:translateY(1.9%) rotate(9deg)}.eat .mir .pw{transform:translateY(-4.1%) rotate(21deg)}
+.munch .hd{animation:munch .42s ease-in-out 4}@keyframes munch{50%{transform:translateY(3.5%) rotate(-15deg)}}
+.wv{transform-origin:35.7% 61.2%;transform:rotate(-62deg);opacity:0;transition:transform .45s,opacity .12s}.bd{opacity:0}
+.side .hd{transform:none}.side .wv{transform:rotate(-12deg);opacity:1}.side .bd{opacity:1}.side .up{opacity:0}
 
-.ai{background:var(--leaf);color:#fff}.ai .lead{color:#dcefe5}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
-.opts div{border-top:2px solid #ffffff59;padding-top:18px}.opts p{color:#dcefe5;margin-top:8px;font-size:16px}
-.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px 88px}
-ol,ul{margin:24px 0 0;padding-left:1.3em}li{padding:6px 0 6px 6px}ol li::marker{font-weight:700;color:var(--leaf)}
-.set .note{margin-top:20px;max-width:56ch}
-footer{background:var(--fur);color:#f6e9e2}footer .in{display:flex;flex-wrap:wrap;gap:8px 30px;padding-block:32px}footer span{margin-right:auto}
-@media(max-width:900px){.stage,.try,.set{grid-template-columns:minmax(0,1fr)}.words{padding-block:28px 12px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}#panda{width:min(380px,92%)}}
-@media(max-width:560px){nav a:not(:last-child){display:none}.opts{grid-template-columns:minmax(0,1fr)}.chat{padding-inline:18px;border-radius:26px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Siang sampai sore */
+.day{background:linear-gradient(#4f8f3f 0,#4f8f3f 0) top/100% 1px no-repeat,linear-gradient(var(--noon) 0,#ffedbd 45%,#ffdcab 75%,var(--dusk) 100%);padding-block:clamp(80px,10vw,140px) clamp(70px,8vw,110px)}
+.lead{font-size:19px;color:var(--soft);max-width:36em;margin-top:18px}
+.hour{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,270px);gap:20px 44px;align-items:center;margin-top:clamp(56px,7vw,92px)}
+.hour time{font:600 44px/1 var(--round);color:#b45f22;align-self:start;padding-top:12px}
+.hour div{display:flex;flex-direction:column;gap:12px}
+.hour q,.hour blockquote{quotes:none;margin:0;font:600 clamp(19px,2.1vw,26px)/1.3 var(--round);border-radius:30px;padding:16px 26px;max-width:92%;white-space:pre-line}
+.hour q{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:8px}.hour q:before,.hour q:after{content:none}
+.hour blockquote{align-self:flex-start;background:#fff;border-bottom-left-radius:8px}
+.hour p{color:#5b4632}
+/* Senja */
+.dusk{position:relative;overflow:hidden;background:linear-gradient(var(--dusk),#f79d7c 78%,#d9797a);padding-block:clamp(60px,7vw,100px) clamp(190px,21vw,300px);color:#3b1f26}.sun{position:absolute;left:50%;bottom:6px;width:clamp(150px,17vw,240px);aspect-ratio:1;margin-left:-8.5vw;border-radius:50%;background:#ffe7a8}.hills{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(90px,12vw,170px)}
+.dusk .lead{color:#5a2f35}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:48px}
+.opts>div{background:#fff3e6;border-radius:34px;padding:30px 34px 34px}.opts dl{margin:18px 0 0}.opts dt{font:600 21px/1.3 var(--round);margin-top:16px}.opts dd{margin:2px 0 0;color:#5a3a3b}
+/* Malam */
+.night{position:relative;overflow:hidden;background:linear-gradient(#24434f 0,#153a40 30%,var(--night) 100%);color:#eaf4e4;padding-block:clamp(90px,10vw,140px) 0}
+.night .grove{height:auto;width:min(31vw,470px);top:auto;bottom:0;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}.night>.in{text-align:center}.night .lead,.night .note{margin-inline:auto}
+.moon{position:absolute;right:11%;top:56px;width:104px;height:104px;border-radius:50%;background:#fff1c9}
+.night .btn{background:#ffd08f;color:#26352a}.night .lead{color:#c3d8cb}
+.steps{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
+.steps li{counter-increment:s;color:#c3d8cb}.steps li:before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-inline:auto;border-radius:50%;background:#ffd08f;color:#26352a;font:600 23px/1 var(--round);margin-bottom:14px}.steps b{display:block;font:600 22px/1.25 var(--round);color:#fff;margin-bottom:6px}
+.note{font-size:15px;color:#b4cbbf;max-width:58ch;margin-top:26px}
+.rest{width:clamp(230px,27vw,330px);margin:44px auto -2.4%;position:relative;z-index:2}.rest .say{background:none;color:#dcebdc;left:74%;top:-6%;font-size:24px}
+footer{position:relative;z-index:2;background:#0a2326;color:#c3d8cb;font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:28px}footer span{margin-right:auto}
+
+/* Teman kecil di pojok layar, seperti aplikasinya */
+#pal{position:fixed;right:10px;bottom:-4px;width:112px;z-index:9;transform:translateY(115%);transition:transform .6s cubic-bezier(.3,1.25,.5,1);visibility:hidden}
+#pal.on{transform:none;visibility:visible}#pal .say{right:6px;bottom:96%;width:max-content;max-width:210px;font-size:16px;padding:11px 18px;border-bottom-right-radius:6px;box-shadow:0 6px 22px #5a3a1c33;transition:opacity .3s}#pal .hush{opacity:0;visibility:hidden}
+@media(max-width:1180px){.sit .say{left:auto;right:-8%;top:-13%}.sit .say:after{left:42%;top:auto;bottom:-14px;border-width:16px 11px 0;border-color:#fff transparent transparent}.head p{margin-bottom:18px}}
+@media(max-width:1100px){.dawn .grove{left:-70px!important;-webkit-mask:linear-gradient(90deg,#000 210px,transparent 300px);mask:linear-gradient(90deg,#000 210px,transparent 300px)}.dawn .grove.r{left:auto!important;right:-70px}}
+@media(max-width:900px){.hour{grid-template-columns:minmax(0,1fr);gap:16px}.hour time{padding:0}.hour p{max-width:36em}.night .grove{width:380px}.steps,.opts{grid-template-columns:minmax(0,1fr)}.opts>div{padding:26px}#pal{display:none}}
+@media(max-width:600px){nav a:not(:last-child){display:none}.dawn .grove{left:-155px!important;-webkit-mask:linear-gradient(90deg,#000 165px,transparent 205px);mask:linear-gradient(90deg,#000 165px,transparent 205px)}.dawn .grove.r{left:auto!important;right:-155px}.head p{max-width:300px}.night .grove{width:230px;opacity:.7}.sit{margin-top:84px;width:min(290px,78vw)}.sit .say{right:4%;top:-20%;font-size:17px;padding:11px 18px}.moon{width:60px;height:60px;top:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="hero">
-<nav class="in"><b><img src="img/sprout.svg" width="30" height="30" alt="">Bamboo</b><a href="#coba">Yang bisa dilakukan</a><a href="#pasang">Cara memasang</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">GitHub</a></nav>
-<div class="in stage">
-<div class="words">
-<h1>Ada panda yang siap membantu di desktopmu</h1>
-<p>Bamboo mengingatkanmu, membuka aplikasi, dan menemani ngobrol. Tinggal klik pandanya.</p>
-<div class="go"><a class="main" href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Lihat kodenya</a></div>
-<p class="small">Gratis dan open source. Windows 10 dan 11, 6 MB.</p>
-</div>
-<div class="seat">
-<div class="talk" id="talk" aria-live="polite">Hai! 👋
-Gimana harimu?</div>
-<button id="panda" aria-label="Panda Bamboo, klik untuk menyapa"><img id="arm" src="img/arm.webp" alt=""><img id="torso" src="img/torso.webp" alt=""><img id="paw" src="img/paw.webp" alt=""><img id="paw2" src="img/paw.webp" alt=""><img id="body" src="img/body.webp" alt=""><span id="head"><img src="img/eyes.webp" alt=""><span id="iris"><img src="img/iris0.webp" alt=""><img src="img/iris1.webp" alt=""></span><img src="img/head.webp" alt=""></span></button>
-</div>
-</div>
+<header class="dawn">
+<img class="grove" src="img/grove-day.svg" alt="" style="left:0"><img class="grove r" src="img/grove-day.svg" alt="">
+<svg class="ground" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#8fc063" d="M0 92Q280 10 620 34T1200 78V190H0Z"/><path fill="#6aa84b" d="M0 128Q330 44 640 70T1200 118V190H0Z"/><path fill="#4f8f3f" d="M0 168Q420 116 760 138T1200 160V190H0Z"/></svg>
+<nav><div><b><img src="img/sprout.svg" width="26" height="26" alt="">Bamboo</b><a href="#sehari">Sehari bersama</a><a href="#pasang">Pasang</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">GitHub</a></div></nav>
+<div class="head"><h1>Teman kecil di pojok layarmu</h1><p>Bamboo adalah panda yang tinggal di desktop Windows. Ia mengingatkan, membuka aplikasi, dan mau diajak ngobrol.</p><a class="btn" href="#pasang">Pasang Bamboo</a></div>
+<div class="sit" id="hero"></div>
 </header>
 <main>
-<section class="band" id="coba"><div class="in try">
-<div><h2>Tulis seperti bicara biasa</h2><p class="lead">Perintah ini berjalan di komputermu tanpa AI. Pilih salah satu untuk melihat jawabannya.</p><div class="list" id="list"></div></div>
-<div class="chat"><header><img src="img/sprout.svg" width="25" height="25" alt="">Bamboo</header><div id="log" aria-live="polite"></div><p class="note">Hanya contoh. Tidak ada yang dijalankan dari halaman ini.</p></div>
+<section class="day" id="sehari"><div class="in">
+<h2>Sehari bersama Bamboo</h2><p class="lead">Tulis saja seperti bicara ke teman. Semua contoh ini berjalan di komputermu, tanpa perlu AI.</p>
+<div class="hour"><time>07.00</time><div><q>Ingatkan jam 9 rapat tim</q><blockquote>Siap! Aku ingatkan pukul 09.00.
+“rapat tim”</blockquote></div><p>Tepat waktunya, panda melambai dan pengingatmu muncul di layar.</p></div>
+<div class="hour"><time>10.30</time><div><q>Buka notepad</q><blockquote>Oke, Notepad kubuka.</blockquote></div><p>Aplikasi di menu Start, folder, dan situs bisa dibuka dengan cara yang sama.</p></div>
+<div class="hour"><time>12.15</time><div><q>Cari resep soto di google</q><blockquote>Hasil pencarian “resep soto” kubuka di browser.</blockquote></div><p>Bisa juga di YouTube dan Maps.</p></div>
+<div class="hour"><time>16.40</time><div><q>Lumayan capek, nih</q><blockquote>Wah, hari yang panjang ya.
+Mau cerita atau istirahat dulu?</blockquote></div><p>Wajahnya ikut berubah sesuai suasana. Kalau perlu tenang, ia tidak akan mengganggu.</p></div>
 </div></section>
-<section class="band ai"><div class="in"><h2>Mau ngobrol bebas? Pilih AI-nya sendiri</h2><p class="lead">Tanpa AI pun pengingat dan perintah lain tetap berjalan.</p>
-<div class="opts"><div><h3>LM Studio</h3><p>Berjalan di komputermu dengan model yang kamu pasang.</p></div><div><h3>Ollama</h3><p>Juga berjalan di komputermu, tanpa mengirim obrolan ke cloud.</p></div><div><h3>Claude</h3><p>Diproses di server Anthropic. Biaya sesuai pemakaian API.</p></div><div><h3>OpenAI</h3><p>Diproses di server OpenAI. Biaya sesuai pemakaian API.</p></div></div></div></section>
-<section class="band" id="pasang"><div class="in set">
-<div><h2>Pasang dalam tiga langkah</h2>
-<ol><li><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh zip-nya</a>, lalu ekstrak semua isinya ke satu folder.</li><li>Jalankan <b>Bamboo-5.0.exe</b>.</li><li>Klik panda di pojok kanan bawah, atau tekan Ctrl+Alt+B.</li></ol>
-<p class="note">Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan. Kode SHA-256 untuk memeriksa file ada di <a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/tag/v5.0">halaman rilis</a>. Perlu Windows 10 versi 1903 ke atas.</p></div>
-<div><h2>Datamu tetap milikmu</h2>
-<ul><li>Bamboo tidak memantau aplikasi, layar, atau keyboard.</li><li>Memori mati sejak awal dan hanya aktif jika kamu nyalakan.</li><li>API key tidak pernah disimpan ke disk oleh Bamboo.</li><li>Catatan dan pengingat berupa teks biasa di komputermu, tidak dienkripsi.</li></ul></div>
+<section class="dusk"><span class="sun"></span><svg class="hills" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#a35a6b" d="M0 92Q210 6 470 66T900 52T1200 88V170H0Z"/><path fill="#5d4760" d="M0 128Q260 60 560 104T1200 92V170H0Z"/><path fill="#24434f" d="M0 152Q300 104 640 136T1200 134V170H0Z"/></svg><div class="in"><h2>Sore hari, waktunya ngobrol lebih jauh</h2><p class="lead">Hubungkan AI yang kamu percaya. Kamu yang menentukan apakah obrolannya tetap di rumah atau diproses di cloud.</p>
+<div class="opts"><div><h3>Tetap di komputermu</h3><dl><dt>LM Studio</dt><dd>Memakai model yang kamu unduh sendiri.</dd><dt>Ollama</dt><dd>Pilihan lain untuk menjalankan model lokal.</dd></dl></div><div><h3>Lewat cloud</h3><dl><dt>Claude</dt><dd>Diproses Anthropic, biaya sesuai pemakaian API.</dd><dt>OpenAI</dt><dd>Diproses OpenAI, biaya sesuai pemakaian API.</dd></dl></div></div>
 </div></section>
+<section class="night" id="pasang"><span class="moon"></span><img class="grove" src="img/grove-night.svg" alt="" style="left:0"><img class="grove r" src="img/grove-night.svg" alt="">
+<div class="in"><h2>Pasang malam ini,<br>besok ia sudah menunggu</h2><p class="lead">Gratis dan open source, untuk Windows 10 dan 11.</p>
+<!--PASANG-->
+<ol class="steps"><li><b>Unduh dan ekstrak</b>Taruh semua isi zip di satu folder, ukurannya 6 MB.</li><li><b>Jalankan Bamboo-5.0.exe</b>Panda muncul di pojok kanan bawah layar.</li><li><b>Nyalakan bersama Windows</b>Klik kanan panda, lalu pilih Jalankan saat Windows mulai.</li></ol>
+<p style="margin-top:40px"><a class="btn" href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a></p>
+<p class="note">Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan. Kode SHA-256 untuk memeriksa file ada di <a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/tag/v5.0">halaman rilis</a>.</p>
+<!--/PASANG-->
+<p class="note">Bamboo tidak memantau aplikasi, layar, atau keyboard. Memori mati sejak awal, dan API key tidak pernah disimpan ke disk. Catatan serta pengingat berupa teks biasa di komputermu, tidak dienkripsi.</p>
+</div>
+<div class="rest" id="rest"></div>
+</section>
 </main>
-<footer><div class="in"><span>Bamboo 5.0, lisensi MIT</span><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/Bamboo-Solution/Panduan.txt">Panduan</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/LICENSE">Lisensi</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/issues">Laporkan masalah</a></div></footer>
+<footer><div class="in"><span>Bamboo, lisensi MIT</span><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Kode sumber</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/Bamboo-Solution/Panduan.txt">Panduan</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/issues">Laporkan masalah</a></div></footer>
+<aside id="pal" aria-label="Bamboo di pojok layar"></aside>
 <script>
 {
-const $=id=>document.getElementById(id),panda=$('panda');let rest,turn=0;
-const lines=['Mau cerita?\nAku dengerin, kok. 💚','Sudah minum air\nbelum hari ini?','Istirahat sebentar\njuga boleh. ☕','Hai! 👋\nGimana harimu?'];
-panda.onclick=()=>{panda.classList.add('side');$('talk').textContent=lines[turn++%lines.length];clearTimeout(rest);rest=setTimeout(()=>panda.classList.remove('side'),120000)};
-addEventListener('pointermove',e=>{const r=panda.getBoundingClientRect();let x=(e.clientX-r.left-r.width*.47)/(r.width*.7),y=(e.clientY-r.top-r.height*.4)/(r.height*.7);const f=Math.max(1,Math.hypot(x,y)),a=panda.classList.contains('side')?0:16*Math.PI/180;x/=f;y/=f;
-$('iris').style.transform=`translate(${(x*Math.cos(a)-y*Math.sin(a))*1.5}%,${(x*Math.sin(a)+y*Math.cos(a))*1.35}%)`},{passive:true});
-const at=()=>{const d=new Date(Date.now()+6e5);return (d.getDate()!==new Date().getDate()?'besok ':'')+'pukul '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
-const cmds=[['Ingatkan 10 menit lagi untuk minum',()=>`Siap! Aku ingatkan ${at()}.\n“minum”`],['Buka notepad',()=>'Oke, Notepad kubuka.'],['Cari resep soto di google',()=>'Hasil pencarian “resep soto” kubuka di browser.'],['Ingatkan besok jam 7 pagi olahraga',()=>'Siap! Aku ingatkan besok pukul 07.00.\n“olahraga”']];
-const show=i=>{$('log').replaceChildren(...[cmds[i][0],cmds[i][1]()].map((t,n)=>{const p=document.createElement('p');p.textContent=t;if(!n)p.className='me';return p}));[...$('list').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
-cmds.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>show(i);$('list').append(b)});show(0);
+const $=id=>document.getElementById(id),im=(n,c='')=>`<img class="${c}" src="img/${n}.webp" alt="">`,svg=x=>`<svg viewBox="0 0 1254 1254">${x}</svg>`;
+const stick=`<g transform="translate(572 925) rotate(-7)"><path d="M16 106Q40 58 124 66Q104 102 16 106Z" fill="#aedc3a" stroke="#2a1b1e" stroke-width="8" stroke-linejoin="round"/><path d="M-21-312H21V140H-21Z" fill="#92c635"/><path d="M-17 90H17M-17-2H17M-17-94H17M-17-186H17M-17-278H17" stroke="#548620" stroke-width="7"/><path d="M-21-312H21V140H-21Z" fill="none" stroke="#2a1b1e" stroke-width="8" stroke-linejoin="round"/></g>`;
+const lids=svg([[479,420,77,96,18],[743,497,81,104,-3]].map(([x,y,a,b,t])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})" fill="#463137"/><path d="M${x-48} ${y+4}Q${x} ${y+44} ${x+48} ${y+4}" transform="rotate(16 ${x} ${y})" fill="none" stroke="#fdeadc" stroke-width="13" stroke-linecap="round"/>`).join('')).replace('<svg','<svg class="lid"');
+const make=(box,mode,label)=>{box.insertAdjacentHTML('afterbegin',`<button class="panda ${mode}" aria-label="${label}">${im('arm','wv')}${im('torso','up')}${mode==='eat'?svg(stick):''}<i class="up">${im('paw','pw')}</i><i class="up mir">${im('paw','pw')}</i>${im('body','bd')}<i class="hd">${im('eyes')}<i class="ir">${im('iris0')}${im('iris1')}</i>${im('head')}${lids}</i>${mode==='eat'?svg(`<clipPath id="chin"><path d="M0 0H1254V800H0Z"/></clipPath><g clip-path="url(#chin)">${stick}</g>`):''}</button><p class="say" aria-live="polite"></p>`);return[box.querySelector('.panda'),box.querySelector('.say')]};
+const [hero,hs]=make($('hero'),'eat','Bamboo sedang makan bambu, klik untuk menyapa'),[pal,ps]=make($('pal'),'','Bamboo di pojok layar, klik untuk menyapa'),[rest,rs]=make($('rest'),'sleep','Bamboo sedang tidur');
+hs.textContent='Hai! 👋\nGimana harimu?';rs.textContent='z z z';
+const bites=['Kriuk! Mau satu\nruas juga?','Enak, lho. 🎋','Hai! 👋\nGimana harimu?'];let n=0;
+const munch=()=>{hero.classList.remove('munch');void hero.offsetWidth;hero.classList.add('munch')};setInterval(munch,6500);
+hero.onclick=()=>{munch();hs.textContent=bites[n++%bites.length]};
+rest.onclick=()=>{rs.textContent=rs.textContent==='z z z'?'Lima menit\nlagi, ya…':'z z z'};
+let quiet;const speak=t=>{ps.textContent=t;ps.classList.remove('hush');clearTimeout(quiet);quiet=setTimeout(()=>ps.classList.add('hush'),4000)};
+const chat=['Aku ikut, ya!','Seret aku ke mana saja\ndi desktopmu nanti.','Tekan Ctrl+Alt+B\nuntuk memanggilku.'];let m=0,still;
+pal.onclick=()=>{pal.classList.add('side');speak(chat[m++%chat.length]);clearTimeout(still);still=setTimeout(()=>pal.classList.remove('side'),120000)};
+// Teman kecil muncul saat panda besar tidak terlihat.
+const seen=new Set,watch=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);const on=!seen.size;if(on&&!$('pal').classList.contains('on'))speak(chat[0]);$('pal').classList.toggle('on',on)});watch.observe($('hero'));watch.observe($('rest'));
+addEventListener('pointermove',e=>{for(const p of[hero,pal]){const r=p.getBoundingClientRect();let x=(e.clientX-r.left-r.width*.47)/(r.width*.7),y=(e.clientY-r.top-r.height*.4)/(r.height*.7);const f=Math.max(1,Math.hypot(x,y)),a=p.classList.contains('side')?0:.279;x/=f;y/=f;p.querySelector('.ir').style.transform=`translate(${(x*Math.cos(a)-y*Math.sin(a))*1.5}%,${(x*Math.sin(a)+y*Math.cos(a))*1.35}%)`}},{passive:true});
 }
 </script>
 </body>
