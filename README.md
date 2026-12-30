@@ -11,7 +11,11 @@ Asisten digital berbentuk panda yang duduk di desktop Windows. Bamboo mengingatk
 - **AI pilihanmu:** LM Studio, Ollama, OpenAI, atau Claude. Tanpa AI, perintah lokal tetap berjalan.
 - **Memori opsional:** catatan Markdown yang bisa dibuka di Obsidian. Mati sejak awal.
 
-## Menjalankan
+## Mengunduh
+
+[Unduh Bamboo 5.0 untuk Windows](https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip), ekstrak semua isinya ke satu folder, lalu jalankan `Bamboo-5.0.exe`. Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan.
+
+## Menjalankan dari kode
 
 Perlu Windows 10 atau 11 dan Visual Studio dengan workload .NET desktop development serta .NET Framework 4.8 Targeting Pack.
 

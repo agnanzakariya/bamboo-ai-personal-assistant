@@ -84,7 +84,7 @@ thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid #b9d4
 <div class="words">
 <h1>Panda kecil yang menemanimu di desktop Windows</h1>
 <p>Bamboo duduk di pojok layar, mengingatkanmu, membuka aplikasi, dan siap diajak ngobrol. Coba gerakkan kursor, lalu klik pandanya.</p>
-<div class="go"><a href="#pasang">Cara memasang</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Lihat kodenya</a></div>
+<div class="go"><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Lihat kodenya</a></div>
 </div>
 <div class="scene">
 <section class="chat" aria-label="Contoh percakapan">
@@ -113,8 +113,10 @@ Mau cerita atau istirahat dulu?</p></div>
 <tr><td>Claude</td><td>Server Anthropic</td><td>Akun Claude API, biaya sesuai pemakaian</td></tr>
 <tr><td>OpenAI</td><td>Server OpenAI</td><td>API key OpenAI, biaya sesuai pemakaian</td></tr></tbody></table></div></section>
 <section class="band" id="pasang"><div class="in set">
-<div><h2>Pasang dari kode sumber</h2><p style="margin-top:14px">Belum ada installer, jadi Bamboo perlu di-build dulu dengan Visual Studio di Windows 10 atau 11.</p>
-<ol><li>Pasang Visual Studio dengan workload <b>.NET desktop development</b> dan .NET Framework 4.8 Targeting Pack.</li><li>Ambil kodenya dari GitHub.</li><li>Buka <b>Bamboo-Solution/Bamboo.sln</b>, lalu tekan F5.</li><li>Klik panda di pojok kanan bawah, atau tekan Ctrl+Alt+B.</li></ol>
+<div><h2>Pasang dalam tiga langkah</h2><p style="margin-top:14px">Untuk Windows 10 versi 1903 ke atas dan Windows 11. Ukuran unduhan sekitar 6 MB, tanpa installer.</p>
+<ol><li><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh Bamboo-5.0-windows.zip</a>, lalu ekstrak semua isinya ke satu folder.</li><li>Jalankan <b>Bamboo-5.0.exe</b>.</li><li>Klik panda di pojok kanan bawah, atau tekan Ctrl+Alt+B.</li></ol>
+<p style="margin-top:18px">Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan. Kode SHA-256 untuk memeriksa file ada di <a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/tag/v5.0">halaman rilis</a>.</p>
+<h3 style="margin-top:32px">Ingin mengubah kodenya?</h3><p style="margin-top:8px">Buka <b>Bamboo-Solution/Bamboo.sln</b> di Visual Studio dengan workload .NET desktop development dan .NET Framework 4.8 Targeting Pack, lalu tekan F5.</p>
 <pre>git clone https://github.com/agnanzakariya/bamboo-ai-personal-assistant.git</pre></div>
 <div class="priv"><h2>Datamu tetap jelas</h2><ul><li>Memori mati sejak awal. Jika diaktifkan, catatan disimpan sebagai Markdown di folder yang kamu pilih dan bisa dibuka di Obsidian.</li><li>Catatan dan pengingat berupa teks biasa, tidak dienkripsi.</li><li>API key tidak pernah ditulis ke disk oleh Bamboo.</li><li>Cuplikan memori baru dikirim ke AI cloud jika kamu mengizinkannya.</li><li>Bamboo tidak memantau aplikasi, layar, atau keyboard.</li></ul></div>
 </div></section>
