@@ -1,0 +1,45 @@
+﻿BAMBOO 5.0   |   Asisten digital di desktop
+Windows 10/11 · .NET Framework 4.8 · Tanpa tanda tangan digital. Simpan EXE bersama semua DLL di foldernya
+
+Tutup Bamboo lama lewat menu Keluar, lalu jalankan Bamboo-5.0.exe. Klik panda atau tekan Ctrl+Alt+B untuk membuka chat. Seret untuk memindahkannya. Panda duduk tegak, menyamping setelah diklik, dan tegak lagi setelah 2 menit tanpa kegiatan. Atur AI, Memori dan Bersihkan obrolan ada di tombol titik tiga. Ikon speaker mengatur pembacaan jawaban.
+
+ASISTEN WINDOWS
+Perintah berikut berjalan lokal, termasuk dalam mode demo.
+   Ingatkan 10 menit lagi untuk minum
+   Ingatkan besok jam 7 pagi olahraga
+   Daftar pengingat
+   Hapus pengingat 1
+   Buka notepad (atau nama aplikasi lain di menu Start, folder unduhan, github.com)
+   Cari resep soto di google (atau di youtube, di maps)
+   Cek komputer
+   Jam berapa sekarang
+   Kamu bisa apa?
+Pengingat disimpan sebagai teks biasa di %LOCALAPPDATA%\Bamboo4\pengingat.txt. Bamboo harus menyala agar pengingat muncul. Pengingat yang terlewat ditampilkan saat Bamboo dibuka lagi. Klik kanan panda lalu pilih Jalankan saat Windows mulai agar Bamboo selalu siap. Perintah hanya dijalankan dari pesanmu, bukan dari jawaban AI.
+
+MEMORI
+1. Klik titik tiga lalu Memori. Pilih Documents\Bamboo Vault untuk ruang pribadi atau pilih folder utama vault Obsidian yang sudah ada.
+2. Centang Simpan dan baca, lalu Terapkan. Pengaturan lokal disimpan di %LOCALAPPDATA%\Bamboo4\vault.txt. Folder baru dapat dibuka di Obsidian lewat Open folder as vault.
+3. Coba perintah berikut satu per satu.
+   Panggil saya Mas Agnan
+   Ingat bahwa saya suka jawaban singkat
+   /ingat Saya sedang mengembangkan Bamboo
+   /cari Bamboo
+   Apa yang kamu ingat?
+   Apa yang kita bahas kemarin?
+   /kebiasaan
+4. Tutup aplikasi melalui klik kanan dan Keluar. Buka ulang lalu coba /cari singkat. Perintah memori berjalan lokal, termasuk dalam mode demo.
+
+Di dalam Bamboo Memory, Bamboo.md adalah indeks. Profil.md menyimpan fakta satu baris per butir bertanda minus. Jurnal.md menautkan catatan YYYY-MM-DD.md. Jurnal menyimpan pesan dan balasan biasa, termasuk transkrip percakapan suara. Perintah memori sendiri tidak dijurnal. Batas pencarian 90 hari, hingga 500 fakta. Berkas lama tidak dihapus otomatis. Hindari menulis rahasia. Filter kata kunci tidak menjamin semua data sensitif terdeteksi.
+Untuk mengoreksi fakta, edit atau hapus butir terkait di Profil.md. Hapus juga blok percakapan dari judul jam sampai sebelum judul berikutnya jika perlu. Simpan lalu klik Bersihkan obrolan agar konteks sesi AI ikut kosong. Bersihkan obrolan saja tidak menghapus catatan. Menonaktifkan memori menghentikan baca dan tulis tanpa menghapus berkas. Riwayat lama versi 3 tidak diimpor.
+
+KEBIASAAN DAN EKSPRESI
+Bamboo menghitung jam dan beberapa topik umum dari pesan yang tercatat selama 30 hari. Pola memerlukan sedikitnya tiga tanggal berbeda. Tidak ada pemantauan aplikasi, layar atau keyboard. Deteksi berdasarkan kata kunci dan waktu, sehingga bisa salah. Ekspresi AI dipandu tag dari model.
+Coba “saya capek”, “hore berhasil”, “saya sedang fokus”, “sudah selesai”, “saya mengantuk”. Fokus menunda animasi spontan selama lima menit. Mode fokus di panel Memori dapat diaktifkan terus hingga dimatikan. Suasana sementara kembali netral dan tidak menjadi profil psikologis.
+
+PRIVASI
+Markdown berupa teks biasa. Gunakan vault pribadi dan periksa status sinkronisasinya. Bamboo hanya menggunakan subfolder Bamboo Memory untuk catatan. Jika mengaktifkan AI lokal, cuplikan relevan disertakan otomatis ke server lokal. Untuk OpenAI atau Claude centang izin cuplikan secara terpisah per sesi bila diinginkan. Izin mati lagi saat penyedia diganti. Meski izin cuplikan tidak aktif, pesan dan riwayat sesi AI tetap diproses layanan yang dipilih. OpenAI juga menerima audio untuk transkripsi, sedangkan Claude tidak. Permintaan suara ditranskripsi sebelum pemeriksaan kata sensitif.
+
+AI DAN SUARA
+Mode demo memakai respons terbatas. Pilih Atur AI untuk LM Studio di port 1234, Ollama di port 11434, OpenAI, atau Claude. Jalankan model lokal terlebih dahulu. ID model kosong memilih model pertama dari server lokal. Penyedia dan model diingat. API key tidak pernah disimpan, jadi isi tiap sesi atau pakai variabel OPENAI_API_KEY atau ANTHROPIC_API_KEY. Claude memakai model claude-opus-5-6 kecuali diganti, dan akun Claude API di platform.claude.com terpisah dari langganan claude.ai. Biaya API mungkin berlaku.
+Klik ikon mikrofon untuk bicara, lalu klik lagi saat selesai untuk mengirim. Rekaman terkirim otomatis setelah 30 detik. Tutup panel sebelum selesai untuk batal. Pengenal suara memerlukan komponen Windows yang sesuai, Whisper lokal di port 8080 dengan /inference, atau OpenAI. Suara sintetis memakai SAPI Windows. Model, mikrofon dan server tidak disertakan.
+

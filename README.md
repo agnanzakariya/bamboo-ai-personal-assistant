@@ -1,0 +1,30 @@
+# Bamboo
+
+![Panda Bamboo melambai](docs/img/preview.png)
+
+Asisten digital berbentuk panda yang duduk di desktop Windows. Bamboo mengingatkan, membuka aplikasi, dan bisa diajak ngobrol.
+
+**[Lihat halaman Bamboo](https://agnanzakariya.github.io/bamboo-ai-personal-assistant/)**
+
+- **Perintah lokal:** "ingatkan 10 menit lagi untuk minum", "buka notepad", "cari resep soto di google", "cek komputer".
+- **Panda yang hidup:** matanya mengikuti kursor, menyamping saat diklik, dan ekspresinya ikut suasana obrolan.
+- **AI pilihanmu:** LM Studio, Ollama, OpenAI, atau Claude. Tanpa AI, perintah lokal tetap berjalan.
+- **Memori opsional:** catatan Markdown yang bisa dibuka di Obsidian. Mati sejak awal.
+
+## Menjalankan
+
+Perlu Windows 10 atau 11 dan Visual Studio dengan workload .NET desktop development serta .NET Framework 4.8 Targeting Pack.
+
+```powershell
+git clone https://github.com/agnanzakariya/bamboo-ai-personal-assistant.git
+```
+
+Buka `Bamboo-Solution/Bamboo.sln`, lalu tekan F5. Detail build, uji, dan susunan kode ada di [README solution](Bamboo-Solution/README.md). Cara pemakaian ada di [Panduan.txt](Bamboo-Solution/Panduan.txt).
+
+## Isi repo
+
+| Folder | Isi |
+| --- | --- |
+| Bamboo-Solution | Kode aplikasi C# |
+| docs | Halaman web di github.io |
+| Bamboo_Chat_Assets.zip | Aset desain asli |
