@@ -9,36 +9,47 @@
 <meta property="og:description" content="Panda kecil di desktop yang mengingatkan, membuka aplikasi, dan menemani ngobrol.">
 <meta property="og:image" content="https://agnanzakariya.github.io/bamboo-ai-personal-assistant/img/preview.png">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#eef6cf">
+<meta name="theme-color" content="#c6e56f">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&display=swap">
 <style>
-/* Satu hari di kebun bambu: pagi di atas, malam di bawah. */
-:root{color-scheme:light;--ink:#1d3a2a;--soft:#46604f;--green:#17643f;--dawn:#eef6cf;--noon:#fff4cf;--dusk:#ffc9a3;--night:#0f2f33;--round:"Fredoka","Segoe UI",sans-serif}
+/* Warna diambil dari Bamboo: daun, bulu, telapak, mata. */
+:root{color-scheme:light;--leaf:#c6e56f;--cream:#fbf7ea;--fur:#33262b;--soft:#65555a;--paw:#ffb68f;--eye:#ffc64a;--green:#0f6b4a;--serif:"Newsreader",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Nunito Sans","Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--round);font-weight:600;line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(42px,min(5.4vw,9.6vh),84px)}h2{font-size:clamp(33px,4.4vw,58px)}h3{font-size:24px;letter-spacing:0}
-p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}img{display:block}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.in{width:min(1100px,100% - 40px);margin:auto;position:relative}
-.btn{display:inline-block;font:600 19px/1 var(--round);background:var(--green);color:#fff;text-decoration:none;padding:19px 32px;border-radius:40px;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--fur);font:500 17px/1.6 "Manrope","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,5.5vw,92px)}h2{font-size:clamp(36px,4.2vw,56px)}h3{font-size:27px;letter-spacing:-.015em;line-height:1.15}
+em{font-style:italic}p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.in{width:min(1120px,100% - 40px);margin:auto}
+.panel{margin:12px;border-radius:clamp(26px,2.6vw,38px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:40px;background:var(--fur);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s}.btn:hover{background:#5a4149}
+.pill{display:inline-flex;align-items:center;gap:22px;background:#fff;border-radius:40px;padding:6px 6px 6px 22px;font-size:16px}
+.pill>span{display:flex;align-items:center;gap:10px}
 
-/* Pagi */
-.dawn{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fffbe0 0,#f6f8d2 26%,#dcecb0 62%,#c9e198 100%);min-height:max(740px,100svh);display:flex;flex-direction:column}
-.grove{position:absolute;top:0;height:100%;width:auto;pointer-events:none}.grove.r{right:0;transform:scaleX(-1)}
-.ground{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(120px,20vh,190px)}
-nav{position:relative;z-index:3;display:flex;justify-content:center;padding-top:20px}
-nav div{display:flex;align-items:center;gap:4px 26px;background:#fffef2;border-radius:40px;padding:9px 26px 9px 18px;font-weight:700;font-size:16px}
-nav b{font:600 23px/1 var(--round);display:flex;gap:7px;align-items:center;margin-right:10px}nav a{text-decoration:none;padding:7px 0}nav a:hover{text-decoration:underline}
-.head{position:relative;z-index:2;text-align:center;padding:clamp(26px,4.6vh,56px) 20px 0}
-.head h1{max-width:8.6em;margin:auto}.head p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:29em;margin:14px auto 22px;color:#2c4a38}
-.sit{position:relative;z-index:2;margin:auto auto clamp(26px,5vh,48px);width:clamp(290px,44vh,460px)}.sit:before,.rest:before{content:"";position:absolute;left:14%;right:22%;bottom:5.5%;height:9%;border-radius:50%;background:#2f6b2c80}.rest:before{background:#061c1f99}
-.say{position:absolute;background:#fff;border-radius:26px;padding:14px 22px;font:600 19px/1.35 var(--round);white-space:pre-line;text-align:center}
-.sit .say{left:92%;top:12%;width:max-content;max-width:260px}.sit .say:after{content:"";position:absolute;left:-14px;top:58%;border:solid transparent;border-width:9px 18px 9px 0;border-right-color:#fff}
+nav{position:sticky;top:26px;z-index:20;width:max-content;max-width:calc(100% - 48px);margin:26px auto -84px;display:flex;align-items:center;gap:28px;background:#fff;border-radius:40px;padding:5px 5px 5px 7px;font-size:15.5px;font-weight:600;box-shadow:0 4px 18px #33262b14}
+nav b{display:flex;align-items:center;gap:10px;font:italic 600 23px/1 var(--serif);margin-right:20px}nav b i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--fur)}nav b img{width:23px}
+nav a{text-decoration:none}nav a:not(.btn){padding:10px 0}nav a:not(.btn):hover{text-decoration:underline}nav .btn{min-height:44px;font-size:15.5px;padding:0 20px}
+
+.hero{background:var(--leaf);min-height:min(940px,calc(100svh - 24px));display:grid;align-items:center;padding:120px 0 64px}
+.hero .in{width:min(1240px,100% - clamp(40px,8vw,140px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(30px,5vw,76px);align-items:center}
+h1 .dot{display:inline-grid;place-items:center;vertical-align:.06em;width:.72em;height:.72em;border-radius:50%;background:var(--paw);margin-left:.12em}h1 .dot svg{width:68%}
+.hero p{font-size:19px;max-width:27em;margin:22px 0 30px}
+.scene{position:relative;padding-bottom:42px}
+.frame{position:relative;width:84%;aspect-ratio:1/.93;border-radius:32px;overflow:hidden;background:radial-gradient(circle at 44% 46%,#ffe9c4 0 36%,#ffd3ae 36.3% 53%,var(--paw) 53.3%)}
+.bar{position:absolute;inset:auto 0 0;height:11%;background:#fff6eee6;display:flex;align-items:center;gap:3%;padding-left:6%}.bar i{height:46%;aspect-ratio:1;border-radius:26%;background:var(--fur)}.bar i:nth-child(2){background:var(--leaf)}.bar i:nth-child(3){background:var(--eye)}.bar i:nth-child(4){background:var(--paw)}
+.live{position:absolute;left:-3%;bottom:4.4%;width:78%}
+.chat{position:absolute;right:0;bottom:0;width:44%;min-width:236px;background:#fdfdff;border-radius:26px;padding:16px 15px 15px;box-shadow:0 22px 44px -14px #33262b59;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:9px}
+.chat header{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;border-bottom:1px solid #33262b26;padding-bottom:10px;margin-bottom:3px}.chat header img{width:20px}.chat header i{width:8px;height:8px;border-radius:50%;background:#1d9a3c}
+.chat q,.chat blockquote{quotes:none;margin:0;border-radius:17px;padding:9px 13px;max-width:92%}.chat q:before,.chat q:after{content:none}.chat q{align-self:end;background:var(--green);color:#fff}.chat blockquote{align-self:start;background:#e2f1e6}
+.chat footer{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--green);border-radius:30px;padding:4px 4px 4px 14px;color:var(--soft);margin-top:5px}.chat footer svg{width:34px}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;border-radius:30px;padding:8px 17px 8px 8px;background:#fff;font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap;box-shadow:0 8px 20px -8px #33262b4d}
+.chip svg{flex:none;width:32px;height:32px;padding:7px;border-radius:50%;background:#33262b14;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leafy{background:var(--leaf)}.furry{background:var(--fur);color:#fff}.furry svg{background:#ffffff24}.eyed{background:var(--eye)}.pawed{background:var(--paw)}
+.falling{position:absolute;right:3%;top:3%;width:15%}
 
 /* Panda dirakit dari lapisan yang sama dengan aplikasinya. */
 .panda{display:block;position:relative;width:100%;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;border-radius:40%;color:var(--ink)}
@@ -46,105 +57,95 @@ nav b{font:600 23px/1 var(--round);display:flex;gap:7px;align-items:center;margi
 .panda i{display:block}.mir{transform:scaleX(-1);transform-origin:45.45% 50%}
 .hd{transform-origin:48.6% 59%;transform:translateY(2.7%) rotate(-16deg);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 .lid{opacity:0;animation:blink 5.2s infinite}@keyframes blink{0%,95%,100%{opacity:0}96%,98.5%{opacity:1}}
-.sleep .lid{opacity:1;animation:none}.sleep .hd{transform:translateY(4.2%) rotate(-13deg)}
 .sleep{animation:breathe 4s ease-in-out infinite;transform-origin:50% 91%}@keyframes breathe{50%{transform:scaleY(1.012)}}
 .pw{transform-origin:59.4% 59%}
 .eat .pw{transform:translateY(1.9%) rotate(9deg)}.eat .mir .pw{transform:translateY(-4.1%) rotate(21deg)}
 .munch .hd{animation:munch .42s ease-in-out 4}@keyframes munch{50%{transform:translateY(3.5%) rotate(-15deg)}}
-.wv{transform-origin:35.7% 61.2%;transform:rotate(-62deg);opacity:0;transition:transform .45s,opacity .12s}.bd{opacity:0}
-.side .hd{transform:none}.side .wv{transform:rotate(-12deg);opacity:1}.side .bd{opacity:1}.side .up{opacity:0}
 
-/* Siang sampai sore */
-.day{background:linear-gradient(#4f8f3f 0,#4f8f3f 0) top/100% 1px no-repeat,linear-gradient(var(--noon) 0,#ffedbd 45%,#ffdcab 75%,var(--dusk) 100%);padding-block:clamp(80px,10vw,140px) clamp(70px,8vw,110px)}
-.lead{font-size:19px;color:var(--soft);max-width:36em;margin-top:18px}
-.hour{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,270px);gap:20px 44px;align-items:center;margin-top:clamp(56px,7vw,92px)}
-.hour time{font:600 44px/1 var(--round);color:#b45f22;align-self:start;padding-top:12px}
-.hour div{display:flex;flex-direction:column;gap:12px}
-.hour q,.hour blockquote{quotes:none;margin:0;font:600 clamp(19px,2.1vw,26px)/1.3 var(--round);border-radius:30px;padding:16px 26px;max-width:92%;white-space:pre-line}
-.hour q{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:8px}.hour q:before,.hour q:after{content:none}
-.hour blockquote{align-self:flex-start;background:#fff;border-bottom-left-radius:8px}
-.hour p{color:#5b4632}
-/* Senja */
-.dusk{position:relative;overflow:hidden;background:linear-gradient(var(--dusk),#f79d7c 78%,#d9797a);padding-block:clamp(60px,7vw,100px) clamp(190px,21vw,300px);color:#3b1f26}.sun{position:absolute;left:50%;bottom:6px;width:clamp(150px,17vw,240px);aspect-ratio:1;margin-left:-8.5vw;border-radius:50%;background:#ffe7a8}.hills{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(90px,12vw,170px)}
-.dusk .lead{color:#5a2f35}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:48px}
-.opts>div{background:#fff3e6;border-radius:34px;padding:30px 34px 34px}.opts dl{margin:18px 0 0}.opts dt{font:600 21px/1.3 var(--round);margin-top:16px}.opts dd{margin:2px 0 0;color:#5a3a3b}
-/* Malam */
-.night{position:relative;overflow:hidden;background:linear-gradient(#24434f 0,#153a40 30%,var(--night) 100%);color:#eaf4e4;padding-block:clamp(90px,10vw,140px) 0}
-.night .grove{height:auto;width:min(31vw,470px);top:auto;bottom:0;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}.night>.in{text-align:center}.night .lead,.night .note{margin-inline:auto}
-.moon{position:absolute;right:11%;top:56px;width:104px;height:104px;border-radius:50%;background:#fff1c9}
-.night .btn{background:#ffd08f;color:#26352a}.night .lead{color:#c3d8cb}
-.steps{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px}
-.steps li{counter-increment:s;color:#c3d8cb}.steps li:before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-inline:auto;border-radius:50%;background:#ffd08f;color:#26352a;font:600 23px/1 var(--round);margin-bottom:14px}.steps b{display:block;font:600 22px/1.25 var(--round);color:#fff;margin-bottom:6px}
-.note{font-size:15px;color:#b4cbbf;max-width:58ch;margin-top:26px}
-.rest{width:clamp(230px,27vw,330px);margin:44px auto -2.4%;position:relative;z-index:2}.rest .say{background:none;color:#dcebdc;left:74%;top:-6%;font-size:24px}
-footer{position:relative;z-index:2;background:#0a2326;color:#c3d8cb;font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:28px}footer span{margin-right:auto}
 
-/* Teman kecil di pojok layar, seperti aplikasinya */
-#pal{position:fixed;right:10px;bottom:-4px;width:112px;z-index:9;transform:translateY(115%);transition:transform .6s cubic-bezier(.3,1.25,.5,1);visibility:hidden}
-#pal.on{transform:none;visibility:visible}#pal .say{right:6px;bottom:96%;width:max-content;max-width:210px;font-size:16px;padding:11px 18px;border-bottom-right-radius:6px;box-shadow:0 6px 22px #5a3a1c33;transition:opacity .3s}#pal .hush{opacity:0;visibility:hidden}
-@media(max-width:1180px){.sit .say{left:auto;right:-8%;top:-13%}.sit .say:after{left:42%;top:auto;bottom:-14px;border-width:16px 11px 0;border-color:#fff transparent transparent}.head p{margin-bottom:18px}}
-@media(max-width:1100px){.dawn .grove{left:-70px!important;-webkit-mask:linear-gradient(90deg,#000 210px,transparent 300px);mask:linear-gradient(90deg,#000 210px,transparent 300px)}.dawn .grove.r{left:auto!important;right:-70px}}
-@media(max-width:900px){.hour{grid-template-columns:minmax(0,1fr);gap:16px}.hour time{padding:0}.hour p{max-width:36em}.night .grove{width:380px}.steps,.opts{grid-template-columns:minmax(0,1fr)}.opts>div{padding:26px}#pal{display:none}}
-@media(max-width:600px){nav a:not(:last-child){display:none}.dawn .grove{left:-155px!important;-webkit-mask:linear-gradient(90deg,#000 165px,transparent 205px);mask:linear-gradient(90deg,#000 165px,transparent 205px)}.dawn .grove.r{left:auto!important;right:-155px}.head p{max-width:300px}.night .grove{width:230px;opacity:.7}.sit{margin-top:84px;width:min(290px,78vw)}.sit .say{right:4%;top:-20%;font-size:17px;padding:11px 18px}.moon{width:60px;height:60px;top:26px}}
+.sec{padding-block:clamp(84px,9vw,132px) 0}
+.top{text-align:center}.top>span{display:inline-flex;align-items:center;gap:9px;font-size:16px;margin-bottom:12px}.top>span svg{width:21px}.top p{color:var(--soft);font-size:18px;max-width:35em;margin:18px auto 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:52px}
+.card{background:#fff;border-radius:34px;padding:38px 38px 42px;text-align:center;overflow:hidden}.card h3{margin-top:32px}.card p{color:var(--soft);max-width:25em;margin:12px auto 0}
+.art{position:relative;height:300px;max-width:440px;margin:auto}
+.pic{position:absolute;left:50%;top:0;width:250px;height:300px;margin-left:-125px;border-radius:28px;overflow:hidden}.pic img{position:absolute;max-width:none;width:290px;left:-18px;bottom:-12px}
+.orb{position:absolute;left:50%;top:50%;width:124px;height:124px;margin:-62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#e6f7a4,var(--leaf) 46%,#8fc443);font:italic 600 31px/1 var(--serif);box-shadow:0 0 0 26px #c6e56f3d,0 0 0 27px #c6e56f99,0 0 0 58px #c6e56f24,0 0 0 59px #c6e56f77}
+.ai{position:absolute;width:154px;background:var(--cream);border-radius:18px;padding:11px 15px;text-align:left;font-size:13.5px;line-height:1.35;color:var(--soft);box-shadow:0 10px 20px -12px #33262b59}.ai b{display:block;font-size:16px;color:var(--fur)}
+.type{position:absolute;left:50%;top:20px;translate:-50%;width:min(370px,100%);display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--green);border-radius:40px;padding:6px 6px 6px 22px;font-size:18px;font-weight:600}.type svg{width:46px}
+.tiles{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tiles div{border-radius:24px;padding:22px 8px 18px;font-weight:700;font-size:15px;height:178px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.tiles svg{width:78px;height:92px}
+.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:none}.moods figure:first-child img{left:-13%}.moods figure{margin:0;border-radius:24px;overflow:hidden;position:relative}.moods img{position:absolute;max-width:none;width:152%;left:-18%;bottom:-8px}.moods figcaption{position:absolute;inset:14px 0 auto;font-weight:700;font-size:15px}
+
+.own{background:var(--fur);color:#fff6ee;margin-top:clamp(84px,9vw,132px);overflow:hidden}.own .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:50px;align-items:end}.own .txt{padding-block:clamp(56px,7vw,96px)}
+.own ul{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px;color:#dccdca}.own li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px}.own li svg{width:34px;height:34px;padding:8px;border-radius:50%;background:var(--leaf);fill:none;stroke:var(--fur);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.own li b{display:block;color:#fff;font-size:18px}
+.nap{align-self:end;position:relative;height:100%;min-height:340px}.nap:before{content:"";position:absolute;left:50%;bottom:-150px;width:480px;height:480px;margin-left:-240px;border-radius:50%;background:var(--paw)}.nap img{position:absolute;max-width:none;width:440px;left:50%;margin-left:-196px;bottom:-34px}
+
+.steps{list-style:none;counter-reset:s;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.steps li{counter-increment:s;border-radius:34px;padding:30px;min-height:250px;display:flex;flex-direction:column;background:var(--leaf)}.steps li:nth-child(2){background:var(--eye)}.steps li:nth-child(3){background:var(--paw)}.steps li:before{content:counter(s);font:600 76px/1 var(--serif);margin-top:-8px;margin-bottom:auto;padding-bottom:36px}.steps b{font:600 27px/1.15 var(--serif);letter-spacing:-.015em;margin-bottom:8px}
+.get{text-align:center;margin-top:34px}.note{font-size:15px;color:var(--soft);max-width:36em;margin:18px auto 0;text-align:center}
+
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px 60px;padding-bottom:clamp(84px,9vw,132px)}
+details{background:#fff;border-radius:24px;padding:0 26px;margin-bottom:10px}summary{list-style:none;cursor:pointer;padding:21px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:20px;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}[open] summary:after{background-size:100% 2px,0 0}details p{color:var(--soft);padding-bottom:23px;max-width:38em}
+.end{background:var(--leaf);padding:30px 0}.end .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-weight:600}.end b{font:italic 600 28px/1 var(--serif);margin-right:auto}
+
+@media(max-width:1000px){.hero{padding:124px 0 50px;min-height:0}.hero .in{grid-template-columns:minmax(0,1fr);text-align:center;gap:46px}.hero p{margin-inline:auto}.scene{width:min(600px,100%);margin:auto;text-align:left}.card{padding:28px 22px 34px}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.cards,.steps,.own .in{grid-template-columns:minmax(0,1fr)}.own .in{gap:0}.own .txt{padding-bottom:30px}.steps li{min-height:0}.steps li:before{font-size:58px;padding-bottom:26px}nav a:not(.btn){display:none}nav{gap:30px}}
+@media(max-width:560px){.frame{width:100%;aspect-ratio:1}.scene{padding:0}.live{width:88%;left:7%;top:0;bottom:auto;margin-top:8%}.chat{position:relative;width:82%;margin:-16px -4px 0 auto}.scene .chip{font-size:13px;padding:6px 13px 6px 6px}.scene .c1{left:-6px!important;top:5%!important}.scene .c2{display:none}.falling{top:2%}.art{height:270px}.pic{width:220px;height:270px;margin-left:-110px}.card .chip{font-size:13px;padding:6px 13px 6px 6px}.ai{width:132px;padding:9px 12px;font-size:12.5px}.orb{width:96px;height:96px;margin:-48px;font-size:25px;box-shadow:0 0 0 18px #c6e56f3d,0 0 0 40px #c6e56f24}.tiles div{height:156px;font-size:13.5px}.tiles svg{width:62px}.pill{gap:12px;padding-left:15px;font-size:14px;white-space:nowrap}.pill>span{gap:8px}.pill .btn{padding:0 18px}.moods{height:230px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="dawn">
-<img class="grove" src="img/grove-day.svg" alt="" style="left:0"><img class="grove r" src="img/grove-day.svg" alt="">
-<svg class="ground" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#8fc063" d="M0 92Q280 10 620 34T1200 78V190H0Z"/><path fill="#6aa84b" d="M0 128Q330 44 640 70T1200 118V190H0Z"/><path fill="#4f8f3f" d="M0 168Q420 116 760 138T1200 160V190H0Z"/></svg>
-<nav><div><b><img src="img/sprout.svg" width="26" height="26" alt="">Bamboo</b><a href="#sehari">Sehari bersama</a><a href="#pasang">Pasang</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">GitHub</a></div></nav>
-<div class="head"><h1>Teman kecil di pojok layarmu</h1><p>Bamboo adalah panda yang tinggal di desktop Windows. Ia mengingatkan, membuka aplikasi, dan mau diajak ngobrol.</p><a class="btn" href="#pasang">Pasang Bamboo</a></div>
-<div class="sit" id="hero"></div>
-</header>
+<nav><b><i><img src="img/sprout.svg" alt=""></i>Bamboo</b><a href="#fitur">Kebisaan</a><a href="#privasi">Privasi</a><a href="#tanya">Tanya jawab</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">GitHub</a><a class="btn" href="#pasang">Pasang</a></nav>
+<header class="hero panel"><div class="in">
+<div><h1>Kenalan dengan <em>Bamboo</em>!<span class="dot"><svg viewBox="0 0 24 24" fill="#fff6ee" aria-hidden="true"><ellipse cx="12" cy="16" rx="6.2" ry="5.2"/><ellipse cx="4.6" cy="10.6" rx="2.2" ry="2.8"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3"/><ellipse cx="19.4" cy="10.6" rx="2.2" ry="2.8"/></svg></span></h1>
+<p>Panda kecil yang duduk di desktop Windows. Ia mengingatkan, membuka aplikasi, dan siap diajak ngobrol kapan saja.</p>
+<div class="pill"><span><svg width="19" height="19" viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zM10 0h9v9h-9zM0 10h9v9H0zM10 10h9v9h-9z"/></svg>Windows 10 dan 11</span><a class="btn" href="#pasang">Pasang Bamboo</a></div></div>
+<div class="scene"><div class="frame"><div class="bar"><i></i><i></i></div></div>
+<div class="live" id="hero"></div>
+<svg class="falling" viewBox="0 0 90 110" fill="#33262b" aria-hidden="true"><path d="M8 40Q30 4 62 10Q50 42 8 40Z"/><path d="M50 70Q58 44 84 44Q82 70 50 70Z"/><path d="M18 100Q14 76 36 66Q44 90 18 100Z"/></svg>
+<div class="chip c1" style="left:-7%;top:9%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Rapat tim, 09.00</div><div class="chip eyed c2" style="left:-6%;bottom:29%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg>Notepad terbuka</div>
+<div class="chat" aria-label="Contoh obrolan dengan Bamboo"><header><img src="img/sprout.svg" alt="">Bamboo<i></i></header><blockquote id="hai" aria-live="polite">Hai! 👋 Gimana harimu?</blockquote><q>Ingatkan jam 9 rapat tim</q><blockquote>Siap! Aku ingatkan pukul 09.00.</blockquote><footer>Ketik pesan...<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0f6b4a"/><path d="M10 10l15 7-15 7 3-7zM13 17h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></footer></div></div>
+</div></header>
 <main>
-<section class="day" id="sehari"><div class="in">
-<h2>Sehari bersama Bamboo</h2><p class="lead">Tulis saja seperti bicara ke teman. Semua contoh ini berjalan di komputermu, tanpa perlu AI.</p>
-<div class="hour"><time>07.00</time><div><q>Ingatkan jam 9 rapat tim</q><blockquote>Siap! Aku ingatkan pukul 09.00.
-“rapat tim”</blockquote></div><p>Tepat waktunya, panda melambai dan pengingatmu muncul di layar.</p></div>
-<div class="hour"><time>10.30</time><div><q>Buka notepad</q><blockquote>Oke, Notepad kubuka.</blockquote></div><p>Aplikasi di menu Start, folder, dan situs bisa dibuka dengan cara yang sama.</p></div>
-<div class="hour"><time>12.15</time><div><q>Cari resep soto di google</q><blockquote>Hasil pencarian “resep soto” kubuka di browser.</blockquote></div><p>Bisa juga di YouTube dan Maps.</p></div>
-<div class="hour"><time>16.40</time><div><q>Lumayan capek, nih</q><blockquote>Wah, hari yang panjang ya.
-Mau cerita atau istirahat dulu?</blockquote></div><p>Wajahnya ikut berubah sesuai suasana. Kalau perlu tenang, ia tidak akan mengganggu.</p></div>
+<section class="sec in" id="fitur"><div class="top"><span><svg viewBox="0 0 24 24" fill="#f0986a" aria-hidden="true"><ellipse cx="12" cy="16" rx="6.2" ry="5.2"/><ellipse cx="4.6" cy="10.6" rx="2.2" ry="2.8"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3"/><ellipse cx="19.4" cy="10.6" rx="2.2" ry="2.8"/></svg>Kebisaannya</span><h2>Kenapa <em>Bamboo</em>?</h2><p>Tulis saja seperti bicara ke teman. Pengingat, aplikasi, dan pencarian langsung jalan tanpa perlu AI.</p></div>
+<div class="cards">
+<article class="card"><div class="art"><div class="pic" style="background:var(--paw)"><img src="img/pose-wave.webp" alt="Bamboo melambai" loading="lazy"></div><div class="chip leafy" style="left:0;top:12px;rotate:-3deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-2 18H8zM7 10h10"/></svg>10 menit lagi minum</div><div class="chip eyed" style="right:0;top:158px;rotate:3deg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jam 9 rapat tim</div><div class="chip furry" style="left:3%;bottom:18px;rotate:2deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l4 2 3-5 4 2 1 5M11 11l2-4 4 1 2 3"/><circle cx="16" cy="4" r="1.6"/></svg>Besok jam 7 olahraga</div></div><h3>Tidak ada yang terlewat</h3><p>Bamboo melambai saat waktunya tiba. Pengingat yang terlewat muncul lagi begitu ia menyala.</p></article>
+<article class="card"><div class="art"><div class="orb">Bamboo</div><div class="ai" style="left:0;top:14px"><b>LM Studio</b>Di komputermu</div><div class="ai" style="right:0;top:0"><b>Claude</b>Lewat cloud</div><div class="ai" style="left:12px;bottom:4px"><b>Ollama</b>Di komputermu</div><div class="ai" style="right:8px;bottom:18px"><b>OpenAI</b>Lewat cloud</div></div><h3>Ngobrol dengan AI pilihanmu</h3><p>Pakai model yang berjalan di komputermu, atau sambungkan akun API milikmu sendiri.</p></article>
+<article class="card"><div class="art"><div class="type">Buka notepad<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0f6b4a"/><path d="M10 10l15 7-15 7 3-7zM13 17h6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="tiles"><div class="leafy"><svg viewBox="0 0 78 92" aria-hidden="true"><path d="M8 6h46l16 16v64H8z" fill="#fff"/><path d="M54 6v16h16z" fill="#33262b"/><path d="M20 38h38M20 51h38M20 64h24" stroke="#33262b" stroke-width="5" stroke-linecap="round"/></svg>Aplikasi</div><div class="eyed"><svg viewBox="0 0 78 92" aria-hidden="true"><path d="M4 24q0-8 8-8h18l8 10h28q8 0 8 8v38q0 8-8 8H12q-8 0-8-8z" fill="#33262b"/><path d="M4 42h70v30q0 8-8 8H12q-8 0-8-8z" fill="#fff"/></svg>Folder</div><div class="pawed"><svg viewBox="0 0 78 92" aria-hidden="true"><circle cx="34" cy="40" r="25" fill="#fff" stroke="#33262b" stroke-width="7"/><path d="M53 60l17 18" stroke="#33262b" stroke-width="10" stroke-linecap="round"/></svg>Pencarian</div></div></div><h3>Buka apa saja lewat kata</h3><p>Aplikasi di menu Start, folder, dan situs. Pencarian bisa ke Google, YouTube, atau Maps.</p></article>
+<article class="card"><div class="art moods"><figure class="leafy"><figcaption>“Hore, berhasil!”</figcaption><img src="img/pose-happy.webp" alt="Bamboo tertawa" loading="lazy"></figure><figure class="pawed"><figcaption>“Saya capek”</figcaption><img src="img/pose-sad.webp" alt="Bamboo ikut sedih" loading="lazy"></figure><figure class="eyed"><figcaption>“Ingatkan aku”</figcaption><img src="img/pose-think.webp" alt="Bamboo berpikir" loading="lazy"></figure></div><h3>Ikut merasakan harimu</h3><p>Wajahnya berubah mengikuti obrolan. Nyalakan mode fokus kalau kamu sedang butuh tenang.</p></article>
 </div></section>
-<section class="dusk"><span class="sun"></span><svg class="hills" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#a35a6b" d="M0 92Q210 6 470 66T900 52T1200 88V170H0Z"/><path fill="#5d4760" d="M0 128Q260 60 560 104T1200 92V170H0Z"/><path fill="#24434f" d="M0 152Q300 104 640 136T1200 134V170H0Z"/></svg><div class="in"><h2>Sore hari, waktunya ngobrol lebih jauh</h2><p class="lead">Hubungkan AI yang kamu percaya. Kamu yang menentukan apakah obrolannya tetap di rumah atau diproses di cloud.</p>
-<div class="opts"><div><h3>Tetap di komputermu</h3><dl><dt>LM Studio</dt><dd>Memakai model yang kamu unduh sendiri.</dd><dt>Ollama</dt><dd>Pilihan lain untuk menjalankan model lokal.</dd></dl></div><div><h3>Lewat cloud</h3><dl><dt>Claude</dt><dd>Diproses Anthropic, biaya sesuai pemakaian API.</dd><dt>OpenAI</dt><dd>Diproses OpenAI, biaya sesuai pemakaian API.</dd></dl></div></div>
-</div></section>
-<section class="night" id="pasang"><span class="moon"></span><img class="grove" src="img/grove-night.svg" alt="" style="left:0"><img class="grove r" src="img/grove-night.svg" alt="">
-<div class="in"><h2>Pasang malam ini,<br>besok ia sudah menunggu</h2><p class="lead">Gratis dan open source, untuk Windows 10 dan 11.</p>
+<section class="own panel" id="privasi"><div class="in"><div class="txt"><h2>Urusanmu tetap urusanmu</h2><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><div><b>Tidak mengintip</b>Bamboo tidak memantau aplikasi, layar, atau keyboard.</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><div><b>Memori mati sejak awal</b>Catatan baru disimpan kalau kamu menyalakannya, sebagai teks biasa di folder pilihanmu.</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><div><b>API key tidak disimpan ke disk</b>Kunci hanya dipakai selama Bamboo menyala.</div></li></ul></div>
+<div class="nap"><img src="img/pose-yawn.webp" alt="Bamboo menguap" loading="lazy"></div></div></section>
+<section class="sec in" id="pasang"><div class="top"><span><svg viewBox="0 0 24 24" fill="#f0986a" aria-hidden="true"><ellipse cx="12" cy="16" rx="6.2" ry="5.2"/><ellipse cx="4.6" cy="10.6" rx="2.2" ry="2.8"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3"/><ellipse cx="19.4" cy="10.6" rx="2.2" ry="2.8"/></svg>Cara pasang</span><h2>Ajak <em>Bamboo</em> pulang</h2><p>Gratis dan open source, untuk Windows 10 dan 11.</p></div>
 <!--PASANG-->
 <ol class="steps"><li><b>Unduh dan ekstrak</b>Taruh semua isi zip di satu folder, ukurannya 6 MB.</li><li><b>Jalankan Bamboo-5.0.exe</b>Panda muncul di pojok kanan bawah layar.</li><li><b>Nyalakan bersama Windows</b>Klik kanan panda, lalu pilih Jalankan saat Windows mulai.</li></ol>
-<p style="margin-top:40px"><a class="btn" href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a></p>
+<p class="get"><a class="btn" href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a></p>
 <p class="note">Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan. Kode SHA-256 untuk memeriksa file ada di <a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/tag/v5.0">halaman rilis</a>.</p>
 <!--/PASANG-->
-<p class="note">Bamboo tidak memantau aplikasi, layar, atau keyboard. Memori mati sejak awal, dan API key tidak pernah disimpan ke disk. Catatan serta pengingat berupa teks biasa di komputermu, tidak dienkripsi.</p>
-</div>
-<div class="rest" id="rest"></div>
 </section>
+<section class="sec in faq" id="tanya"><h2>Yang sering ditanyakan</h2><div>
+<details open><summary>Apakah harus pakai AI?</summary><p>Tidak. Pengingat, membuka aplikasi, pencarian, dan cek komputer berjalan tanpa AI. AI hanya diperlukan untuk obrolan yang lebih bebas.</p></details>
+<details><summary>Apakah ada biaya?</summary><p>Bamboo gratis. Biaya hanya muncul kalau kamu memakai Claude atau OpenAI, sesuai pemakaian API di akunmu.</p></details>
+<details><summary>Ke mana obrolanku dikirim?</summary><p>Dengan LM Studio atau Ollama, obrolan diproses di komputermu. Dengan Claude atau OpenAI, pesan dikirim ke layanan yang kamu pilih.</p></details>
+<details><summary>Apakah catatanku dienkripsi?</summary><p>Belum. Catatan dan pengingat berupa teks biasa di komputermu, jadi hindari menulis kata sandi atau rahasia di sana.</p></details>
+<details><summary>Bagaimana cara memanggilnya?</summary><p>Klik pandanya, atau tekan Ctrl+Alt+B dari aplikasi mana pun. Kamu juga bisa menyeretnya ke tempat lain di layar.</p></details>
+</div></section>
 </main>
-<footer><div class="in"><span>Bamboo, lisensi MIT</span><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Kode sumber</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/Bamboo-Solution/Panduan.txt">Panduan</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/issues">Laporkan masalah</a></div></footer>
-<aside id="pal" aria-label="Bamboo di pojok layar"></aside>
+<footer class="end panel"><div class="in"><b>Bamboo</b><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Kode sumber</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/Bamboo-Solution/Panduan.txt">Panduan</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/issues">Laporkan masalah</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/LICENSE">Lisensi MIT</a></div></footer>
 <script>
 {
-const $=id=>document.getElementById(id),im=(n,c='')=>`<img class="${c}" src="img/${n}.webp" alt="">`,svg=x=>`<svg viewBox="0 0 1254 1254">${x}</svg>`;
+const im=(n,c='')=>`<img class="${c}" src="img/${n}.webp" alt="">`,svg=x=>`<svg viewBox="0 0 1254 1254">${x}</svg>`;
 const stick=`<g transform="translate(572 925) rotate(-7)"><path d="M16 106Q40 58 124 66Q104 102 16 106Z" fill="#aedc3a" stroke="#2a1b1e" stroke-width="8" stroke-linejoin="round"/><path d="M-21-312H21V140H-21Z" fill="#92c635"/><path d="M-17 90H17M-17-2H17M-17-94H17M-17-186H17M-17-278H17" stroke="#548620" stroke-width="7"/><path d="M-21-312H21V140H-21Z" fill="none" stroke="#2a1b1e" stroke-width="8" stroke-linejoin="round"/></g>`;
 const lids=svg([[479,420,77,96,18],[743,497,81,104,-3]].map(([x,y,a,b,t])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})" fill="#463137"/><path d="M${x-48} ${y+4}Q${x} ${y+44} ${x+48} ${y+4}" transform="rotate(16 ${x} ${y})" fill="none" stroke="#fdeadc" stroke-width="13" stroke-linecap="round"/>`).join('')).replace('<svg','<svg class="lid"');
-const make=(box,mode,label)=>{box.insertAdjacentHTML('afterbegin',`<button class="panda ${mode}" aria-label="${label}">${im('arm','wv')}${im('torso','up')}${mode==='eat'?svg(stick):''}<i class="up">${im('paw','pw')}</i><i class="up mir">${im('paw','pw')}</i>${im('body','bd')}<i class="hd">${im('eyes')}<i class="ir">${im('iris0')}${im('iris1')}</i>${im('head')}${lids}</i>${mode==='eat'?svg(`<clipPath id="chin"><path d="M0 0H1254V800H0Z"/></clipPath><g clip-path="url(#chin)">${stick}</g>`):''}</button><p class="say" aria-live="polite"></p>`);return[box.querySelector('.panda'),box.querySelector('.say')]};
-const [hero,hs]=make($('hero'),'eat','Bamboo sedang makan bambu, klik untuk menyapa'),[pal,ps]=make($('pal'),'','Bamboo di pojok layar, klik untuk menyapa'),[rest,rs]=make($('rest'),'sleep','Bamboo sedang tidur');
-// Tampilkan panda setelah semua lapisannya siap, supaya tidak pernah terlihat setengah jadi.
-for(const p of[hero,pal,rest]){p.style.opacity=0;Promise.allSettled([...p.querySelectorAll('img')].map(i=>i.decode())).then(()=>{p.style.transition='opacity .3s';p.style.opacity=1})}
-hs.textContent='Hai! 👋\nGimana harimu?';rs.textContent='z z z';
-const bites=['Kriuk! Mau satu\nruas juga?','Enak, lho. 🎋','Hai! 👋\nGimana harimu?'];let n=0;
-const munch=()=>{hero.classList.remove('munch');void hero.offsetWidth;hero.classList.add('munch')};setInterval(munch,6500);
-hero.onclick=()=>{munch();hs.textContent=bites[n++%bites.length]};
-rest.onclick=()=>{rs.textContent=rs.textContent==='z z z'?'Lima menit\nlagi, ya…':'z z z'};
-let quiet;const speak=t=>{ps.textContent=t;ps.classList.remove('hush');clearTimeout(quiet);quiet=setTimeout(()=>ps.classList.add('hush'),4000)};
-const chat=['Aku ikut, ya!','Seret aku ke mana saja\ndi desktopmu nanti.','Tekan Ctrl+Alt+B\nuntuk memanggilku.'];let m=0,still;
-pal.onclick=()=>{pal.classList.add('side');speak(chat[m++%chat.length]);clearTimeout(still);still=setTimeout(()=>pal.classList.remove('side'),120000)};
-// Teman kecil muncul saat panda besar tidak terlihat.
-const seen=new Set,watch=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);const on=!seen.size;if(on&&!$('pal').classList.contains('on'))speak(chat[0]);$('pal').classList.toggle('on',on)});watch.observe($('hero'));watch.observe($('rest'));
-addEventListener('pointermove',e=>{for(const p of[hero,pal]){const r=p.getBoundingClientRect();let x=(e.clientX-r.left-r.width*.47)/(r.width*.7),y=(e.clientY-r.top-r.height*.4)/(r.height*.7);const f=Math.max(1,Math.hypot(x,y)),a=p.classList.contains('side')?0:.279;x/=f;y/=f;p.querySelector('.ir').style.transform=`translate(${(x*Math.cos(a)-y*Math.sin(a))*1.5}%,${(x*Math.sin(a)+y*Math.cos(a))*1.35}%)`}},{passive:true});
+const box=document.getElementById('hero'),hai=document.getElementById('hai');
+box.innerHTML=`<button class="panda eat" aria-label="Bamboo sedang makan bambu, klik untuk menyapa">${im('torso')}${svg(stick)}<i>${im('paw','pw')}</i><i class="mir">${im('paw','pw')}</i><i class="hd">${im('eyes')}<i class="ir">${im('iris0')}${im('iris1')}</i>${im('head')}${lids}</i>${svg(`<clipPath id="chin"><path d="M0 0H1254V800H0Z"/></clipPath><g clip-path="url(#chin)">${stick}</g>`)}</button>`;
+const p=box.firstChild,iris=p.querySelector('.ir'),says=['Kriuk! Mau satu ruas juga?','Enak, lho. 🎋','Hai! 👋 Gimana harimu?'];let n=0;
+// Tampilkan panda setelah semua lapisannya siap. Kalau ada yang gagal dimuat, pakai gambar utuhnya.
+p.style.opacity=0;Promise.all([...p.querySelectorAll('img')].map(i=>i.decode())).catch(()=>{p.innerHTML=im('pose-eat')}).then(()=>{p.style.transition='opacity .3s';p.style.opacity=1});
+const munch=()=>{p.classList.remove('munch');void p.offsetWidth;p.classList.add('munch')};setInterval(munch,6500);
+p.onclick=()=>{munch();hai.textContent=says[n++%says.length]};
+addEventListener('pointermove',e=>{if(!iris.isConnected)return;const r=p.getBoundingClientRect();let x=(e.clientX-r.left-r.width*.47)/(r.width*.7),y=(e.clientY-r.top-r.height*.4)/(r.height*.7);const f=Math.max(1,Math.hypot(x,y)),a=.279;x/=f;y/=f;iris.style.transform=`translate(${(x*Math.cos(a)-y*Math.sin(a))*1.5}%,${(x*Math.sin(a)+y*Math.cos(a))*1.35}%)`},{passive:true});
 }
 </script>
 </body>
