@@ -32,3 +32,7 @@ Buka `Bamboo-Solution/Bamboo.sln`, lalu tekan F5. Detail build, uji, dan susunan
 | Bamboo-Solution | Kode aplikasi C# |
 | docs | Halaman web di github.io |
 | Bamboo_Chat_Assets.zip | Aset desain asli |
+
+## Lisensi
+
+[MIT](LICENSE)

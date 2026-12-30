@@ -14,129 +14,107 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--sky:#a3befa;--sky2:#d5d3ff;--ink:#1f2430;--green:#086b50;--deep:#04432f;--mint:#e2f1e8;--leaf:#b4dc3a}
+/* Warna diambil dari karakternya: telapak kaki, bulu gelap, daun, dan krem wajah. */
+:root{color-scheme:light;--paw:#ffd2ab;--fur:#38282d;--soft:#6b575c;--leaf:#0b6b4f;--cream:#fff6ec;--line:#eaded6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Nunito Sans","Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2","Segoe UI",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,4.6vw,56px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
-p{margin:0;max-width:62ch}a{color:inherit}img{display:block;max-width:100%}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
-:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--fur);font:17px/1.6 "Nunito Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(30px,3.4vw,42px)}h3{font-size:21px}
+p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.in{width:min(1120px,100% - 40px);margin:auto}
+.band{padding-block:clamp(72px,9vw,128px)}
+.lead{color:var(--soft);margin-top:14px;max-width:54ch}
 
-.desk{background:linear-gradient(160deg,var(--sky),var(--sky2));position:relative;overflow:hidden}
-.desk>svg{position:absolute;inset:0;width:100%;height:100%}
-nav{position:relative;display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding:18px max(5vw,18px);font-weight:600}
-nav b{font:700 25px/1 "Baloo 2",sans-serif;display:flex;align-items:center;gap:9px;margin-right:auto}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end;max-width:1240px;margin:auto;padding:16px max(2vw,18px) 0}
-.words{align-self:center;padding-bottom:36px}.words p{font-size:19px;margin:18px 0 26px}
-.go{display:flex;flex-wrap:wrap;gap:12px}
-.go a{padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:700;background:#ffffffc9}.go a:first-child{background:var(--green);color:#fff}.go a:hover{filter:brightness(.93)}
-.scene{display:flex;align-items:flex-end}
-.chat{flex:1 1 390px;position:relative;margin-bottom:26px;background:linear-gradient(150deg,#fff,#f0f1ff);border-radius:34px;padding:16px 18px 18px;box-shadow:0 14px 34px #24365738}
-.chat:after{content:"";position:absolute;right:-17px;bottom:44px;border:solid transparent;border-width:14px 0 8px 20px;border-left-color:#f1f2ff}
-.top{display:flex;align-items:center;gap:9px;padding:0 6px 12px;border-bottom:1px solid #ccccd4;font:700 22px/1 "Baloo 2",sans-serif}
-.top i{width:10px;height:10px;border-radius:9px;background:#19972d;margin-right:auto}
-#log{height:214px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px 2px}
-#log p{background:var(--mint);border-radius:20px;padding:8px 16px;font-size:15.5px;line-height:1.45;max-width:86%;align-self:flex-start;white-space:pre-line;flex:none}
-#log .me{background:var(--green);color:#fff;align-self:flex-end}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:600 15px "Nunito Sans",sans-serif;color:inherit;min-height:44px;padding:8px 15px;border:1px solid #b5b5bf;border-radius:24px;background:#ffffffc7;cursor:pointer;display:flex;gap:8px;align-items:center}.chips button:hover{background:var(--mint)}
-.note{font-size:13px;color:#565b69;margin-top:10px}
-#panda{flex:0 0 clamp(170px,19vw,250px);aspect-ratio:1;position:relative;border:0;background:none;padding:0;margin:0 0 -8px -6px;cursor:pointer}
-#panda img,#panda span{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-#head{transform-origin:48.6% 59%;transform:translateY(2.7%) rotate(-16deg);transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
-#arm{transform-origin:35.7% 61.2%;transform:rotate(-62deg);opacity:0;transition:transform .45s,opacity .15s}
-#paw2{transform-origin:45.45% 50%;transform:scaleX(-1);transition:opacity .15s}#body{opacity:0;transition:opacity .15s}#torso,#paw{transition:opacity .15s}
+.hero{background:var(--paw);overflow:hidden}
+nav{display:flex;align-items:center;gap:30px;padding-block:22px;font-weight:600}
+nav b{font:700 26px/1 "Baloo 2",sans-serif;display:flex;gap:9px;align-items:center;margin-right:auto}
+nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;min-height:min(620px,78vh)}
+.words{align-self:center;padding-block:40px 72px}
+.words p{font-size:20px;line-height:1.55;margin:20px 0 32px;max-width:40ch}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;font-weight:700}
+.main{background:var(--leaf);color:#fff;text-decoration:none;padding:15px 28px;border-radius:32px}.main:hover{background:#08553f}
+.small{font-size:15px;color:#604a45;margin-top:18px}
+.seat{display:flex;flex-direction:column;align-items:center}
+.talk{position:relative;background:#fff;border-radius:28px;padding:18px 26px;font-size:19px;line-height:1.45;font-weight:600;text-align:center;white-space:pre-line;max-width:370px;margin-bottom:-22px;z-index:1}
+.talk:after{content:"";position:absolute;left:50%;bottom:-15px;margin-left:-13px;border:solid transparent;border-width:16px 13px 0;border-top-color:#fff}
+#panda{width:min(470px,100%);aspect-ratio:1;position:relative;border:0;background:none;padding:0;margin-bottom:-7.2%;border-radius:40%}
+#panda img,#panda span{position:absolute;inset:0;width:100%;height:100%}
+#head{transform-origin:48.6% 59%;transform:translateY(2.7%) rotate(-16deg);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+#arm{transform-origin:35.7% 61.2%;transform:rotate(-62deg);opacity:0;transition:transform .45s,opacity .12s}
+#paw2{transform-origin:45.45% 50%;transform:scaleX(-1)}#body{opacity:0}
 .side #head{transform:none}.side #arm{transform:rotate(-12deg);opacity:1}.side #body{opacity:1}.side #paw2,.side #paw,.side #torso{opacity:0}
-.bar{position:relative;background:#e9ecffd9;height:54px;display:flex;align-items:center;gap:14px;padding:0 max(5vw,18px);font-size:14px;font-weight:600}
-.bar span{margin-left:auto;text-align:right;line-height:1.25}
 
-.cmds{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px}
-.cmds>div>p{margin-top:16px}
-dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px;align-items:center;padding:13px 0;border-bottom:1px solid #dfe3e1}dl div:first-child{padding-top:0}
-dt{justify-self:end;background:var(--green);color:#fff;border-radius:22px;padding:9px 18px;font-weight:600}dd{margin:0}
-.faces{background:var(--green);color:#fff}
-.faces ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.faces li{text-align:center;font-weight:700}
-.faces .in>p{margin-top:14px}
-.ai{background:var(--mint)}
-table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid #b9d4c6;vertical-align:top}th{font-size:15px}td:first-child{font-weight:700}
-.ai p{margin-top:14px}
-.set{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px}
-ol{margin:24px 0 0;padding-left:1.4em}li{padding:5px 0}ol li::marker{font-weight:700;color:var(--green)}
-pre{background:var(--deep);color:#eaf7ef;border-radius:16px;padding:18px;overflow-x:auto;font:14px/1.6 Consolas,monospace;margin:18px 0 0}
-.priv ul{margin:18px 0 0;padding-left:1.2em}
-footer{background:var(--deep);color:#eaf7ef;display:flex;flex-wrap:wrap;gap:10px 28px;padding:28px max(5vw,18px)}footer span{margin-right:auto}footer a{padding:4px 0}
-@media(max-width:980px){.hero,.cmds,.set{grid-template-columns:minmax(0,1fr)}.words{padding-bottom:0}.scene{max-width:680px}.faces ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){nav a{display:none}nav a:last-child{display:block}.scene{flex-direction:column;align-items:stretch}.chat{margin-bottom:0;flex:none}.chat:after{right:92px;bottom:-15px;border-width:16px 14px 0 8px;border-color:#f1f2ff transparent transparent}#panda{align-self:flex-end;flex:none;width:180px;margin-top:6px}
-dl div{grid-template-columns:minmax(0,1fr)}dt{justify-self:start}
-thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid #b9d4c6}td{display:block;border:0;padding:2px 0}}
+.try{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 88px;align-items:center}
+.list{margin-top:28px;border-top:1px solid var(--line)}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;font-weight:600}
+.list button:hover{color:var(--leaf)}.list [aria-pressed=true]{color:var(--leaf);font-weight:700}
+.chat{background:var(--cream);border-radius:32px;padding:22px 26px 26px;min-height:390px;display:flex;flex-direction:column}
+.chat header{display:flex;gap:9px;align-items:center;font:700 21px/1 "Baloo 2",sans-serif;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#log{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:22px}
+#log p{white-space:pre-line;background:#fff;border-radius:22px;padding:12px 20px;max-width:88%;align-self:flex-start}
+#log .me{background:var(--leaf);color:#fff;align-self:flex-end}
+.note{font-size:14px;color:var(--soft)}
+
+.ai{background:var(--leaf);color:#fff}.ai .lead{color:#dcefe5}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
+.opts div{border-top:2px solid #ffffff59;padding-top:18px}.opts p{color:#dcefe5;margin-top:8px;font-size:16px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px 88px}
+ol,ul{margin:24px 0 0;padding-left:1.3em}li{padding:6px 0 6px 6px}ol li::marker{font-weight:700;color:var(--leaf)}
+.set .note{margin-top:20px;max-width:56ch}
+footer{background:var(--fur);color:#f6e9e2}footer .in{display:flex;flex-wrap:wrap;gap:8px 30px;padding-block:32px}footer span{margin-right:auto}
+@media(max-width:900px){.stage,.try,.set{grid-template-columns:minmax(0,1fr)}.words{padding-block:28px 12px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}#panda{width:min(380px,92%)}}
+@media(max-width:560px){nav a:not(:last-child){display:none}.opts{grid-template-columns:minmax(0,1fr)}.chat{padding-inline:18px;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="desk">
-<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path fill="#8fb0f7" d="M0 0H430Q250 260 520 700H0Z"/><path fill="#b9c8fd" d="M430 0Q250 260 520 700H820Q470 330 760 0Z"/><path fill="#e4defe" opacity=".75" d="M760 0Q470 330 820 700H1200V420Q900 330 1010 0Z"/>
-</svg>
-<nav><b><img src="img/sprout.svg" width="30" height="30" alt="">Bamboo</b><a href="#perintah">Perintah</a><a href="#ai">Pilihan AI</a><a href="#pasang">Pasang</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">GitHub</a></nav>
-<div class="hero">
+<header class="hero">
+<nav class="in"><b><img src="img/sprout.svg" width="30" height="30" alt="">Bamboo</b><a href="#coba">Yang bisa dilakukan</a><a href="#pasang">Cara memasang</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">GitHub</a></nav>
+<div class="in stage">
 <div class="words">
-<h1>Panda kecil yang menemanimu di desktop Windows</h1>
-<p>Bamboo duduk di pojok layar, mengingatkanmu, membuka aplikasi, dan siap diajak ngobrol. Coba gerakkan kursor, lalu klik pandanya.</p>
-<div class="go"><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Lihat kodenya</a></div>
+<h1>Ada panda yang siap membantu di desktopmu</h1>
+<p>Bamboo mengingatkanmu, membuka aplikasi, dan menemani ngobrol. Tinggal klik pandanya.</p>
+<div class="go"><a class="main" href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh untuk Windows</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant">Lihat kodenya</a></div>
+<p class="small">Gratis dan open source. Windows 10 dan 11, 6 MB.</p>
 </div>
-<div class="scene">
-<section class="chat" aria-label="Contoh percakapan">
-<div class="top"><img src="img/sprout.svg" width="26" height="26" alt="">Bamboo<i></i><img src="img/volume.svg" width="22" height="22" alt=""><img src="img/more.svg" width="22" height="22" alt=""><img src="img/close.svg" width="20" height="20" alt=""></div>
-<div id="log" tabindex="0" role="log" aria-label="Isi percakapan"><p>Hai! 👋
-Gimana harimu?</p><p class="me">Lumayan capek, nih.</p><p>Wah, hari yang panjang ya.
-Mau cerita atau istirahat dulu?</p></div>
-<div class="chips" id="chips"></div>
-<p class="note">Contoh di halaman ini. Tidak ada yang dijalankan di komputermu.</p>
-</section>
-<button id="panda" aria-label="Panda Bamboo, klik untuk mengubah posenya"><img id="arm" src="img/arm.webp" alt=""><img id="torso" src="img/torso.webp" alt=""><img id="paw" src="img/paw.webp" alt=""><img id="paw2" src="img/paw.webp" alt=""><img id="body" src="img/body.webp" alt=""><span id="head"><img src="img/eyes.webp" alt=""><span id="iris"><img src="img/iris0.webp" alt=""><img src="img/iris1.webp" alt=""></span><img src="img/head.webp" alt=""></span></button>
+<div class="seat">
+<div class="talk" id="talk" aria-live="polite">Hai! 👋
+Gimana harimu?</div>
+<button id="panda" aria-label="Panda Bamboo, klik untuk menyapa"><img id="arm" src="img/arm.webp" alt=""><img id="torso" src="img/torso.webp" alt=""><img id="paw" src="img/paw.webp" alt=""><img id="paw2" src="img/paw.webp" alt=""><img id="body" src="img/body.webp" alt=""><span id="head"><img src="img/eyes.webp" alt=""><span id="iris"><img src="img/iris0.webp" alt=""><img src="img/iris1.webp" alt=""></span><img src="img/head.webp" alt=""></span></button>
 </div>
 </div>
-<div class="bar" aria-hidden="true"><img src="img/sprout.svg" width="26" height="26" alt=""><span id="clock"></span></div>
 </header>
 <main>
-<section class="band" id="perintah"><div class="in cmds">
-<div><h2>Tulis seperti bicara biasa</h2><p>Perintah ini berjalan langsung di komputermu tanpa AI dan tanpa internet, kecuali yang membuka situs. Bamboo hanya menjalankan pesan yang kamu tulis, bukan isi jawaban AI.</p></div>
-<dl id="cmds"></dl>
+<section class="band" id="coba"><div class="in try">
+<div><h2>Tulis seperti bicara biasa</h2><p class="lead">Perintah ini berjalan di komputermu tanpa AI. Pilih salah satu untuk melihat jawabannya.</p><div class="list" id="list"></div></div>
+<div class="chat"><header><img src="img/sprout.svg" width="25" height="25" alt="">Bamboo</header><div id="log" aria-live="polite"></div><p class="note">Hanya contoh. Tidak ada yang dijalankan dari halaman ini.</p></div>
 </div></section>
-<section class="band faces"><div class="in"><h2>Wajahnya ikut suasana obrolan</h2><p>Bilang kamu capek dan ia ikut prihatin. Bilang kamu berhasil dan ia melompat. Setelah 2 menit tanpa kegiatan, ia duduk tegak lagi.</p><ul id="faces"></ul></div></section>
-<section class="band ai" id="ai"><div class="in"><h2>Kamu yang memilih otaknya</h2><p>Tanpa AI pun Bamboo tetap bisa mengingatkan dan membuka aplikasi. Untuk ngobrol bebas, hubungkan salah satu layanan ini.</p>
-<table><thead><tr><th>Pilihan</th><th>Pesanmu diproses di</th><th>Yang diperlukan</th></tr></thead><tbody>
-<tr><td>Mode demo</td><td>Komputermu</td><td>Tidak ada. Jawabannya contoh, bukan AI.</td></tr>
-<tr><td>LM Studio atau Ollama</td><td>Komputermu</td><td>Aplikasi dan model AI yang sudah terpasang</td></tr>
-<tr><td>Claude</td><td>Server Anthropic</td><td>Akun Claude API, biaya sesuai pemakaian</td></tr>
-<tr><td>OpenAI</td><td>Server OpenAI</td><td>API key OpenAI, biaya sesuai pemakaian</td></tr></tbody></table></div></section>
+<section class="band ai"><div class="in"><h2>Mau ngobrol bebas? Pilih AI-nya sendiri</h2><p class="lead">Tanpa AI pun pengingat dan perintah lain tetap berjalan.</p>
+<div class="opts"><div><h3>LM Studio</h3><p>Berjalan di komputermu dengan model yang kamu pasang.</p></div><div><h3>Ollama</h3><p>Juga berjalan di komputermu, tanpa mengirim obrolan ke cloud.</p></div><div><h3>Claude</h3><p>Diproses di server Anthropic. Biaya sesuai pemakaian API.</p></div><div><h3>OpenAI</h3><p>Diproses di server OpenAI. Biaya sesuai pemakaian API.</p></div></div></div></section>
 <section class="band" id="pasang"><div class="in set">
-<div><h2>Pasang dalam tiga langkah</h2><p style="margin-top:14px">Untuk Windows 10 versi 1903 ke atas dan Windows 11. Ukuran unduhan sekitar 6 MB, tanpa installer.</p>
-<ol><li><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh Bamboo-5.0-windows.zip</a>, lalu ekstrak semua isinya ke satu folder.</li><li>Jalankan <b>Bamboo-5.0.exe</b>.</li><li>Klik panda di pojok kanan bawah, atau tekan Ctrl+Alt+B.</li></ol>
-<p style="margin-top:18px">Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan. Kode SHA-256 untuk memeriksa file ada di <a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/tag/v5.0">halaman rilis</a>.</p>
-<h3 style="margin-top:32px">Ingin mengubah kodenya?</h3><p style="margin-top:8px">Buka <b>Bamboo-Solution/Bamboo.sln</b> di Visual Studio dengan workload .NET desktop development dan .NET Framework 4.8 Targeting Pack, lalu tekan F5.</p>
-<pre>git clone https://github.com/agnanzakariya/bamboo-ai-personal-assistant.git</pre></div>
-<div class="priv"><h2>Datamu tetap jelas</h2><ul><li>Memori mati sejak awal. Jika diaktifkan, catatan disimpan sebagai Markdown di folder yang kamu pilih dan bisa dibuka di Obsidian.</li><li>Catatan dan pengingat berupa teks biasa, tidak dienkripsi.</li><li>API key tidak pernah ditulis ke disk oleh Bamboo.</li><li>Cuplikan memori baru dikirim ke AI cloud jika kamu mengizinkannya.</li><li>Bamboo tidak memantau aplikasi, layar, atau keyboard.</li></ul></div>
+<div><h2>Pasang dalam tiga langkah</h2>
+<ol><li><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/download/v5.0/Bamboo-5.0-windows.zip">Unduh zip-nya</a>, lalu ekstrak semua isinya ke satu folder.</li><li>Jalankan <b>Bamboo-5.0.exe</b>.</li><li>Klik panda di pojok kanan bawah, atau tekan Ctrl+Alt+B.</li></ol>
+<p class="note">Bamboo belum punya tanda tangan digital, jadi Windows mungkin menampilkan peringatan saat pertama dijalankan. Kode SHA-256 untuk memeriksa file ada di <a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/releases/tag/v5.0">halaman rilis</a>. Perlu Windows 10 versi 1903 ke atas.</p></div>
+<div><h2>Datamu tetap milikmu</h2>
+<ul><li>Bamboo tidak memantau aplikasi, layar, atau keyboard.</li><li>Memori mati sejak awal dan hanya aktif jika kamu nyalakan.</li><li>API key tidak pernah disimpan ke disk oleh Bamboo.</li><li>Catatan dan pengingat berupa teks biasa di komputermu, tidak dienkripsi.</li></ul></div>
 </div></section>
 </main>
-<footer><span>Bamboo 5.0 untuk Windows</span><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/Bamboo-Solution/Panduan.txt">Panduan lengkap</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/issues">Laporkan masalah</a></footer>
+<footer><div class="in"><span>Bamboo 5.0, lisensi MIT</span><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/Bamboo-Solution/Panduan.txt">Panduan</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/blob/main/LICENSE">Lisensi</a><a href="https://github.com/agnanzakariya/bamboo-ai-personal-assistant/issues">Laporkan masalah</a></div></footer>
 <script>
 {
-const $=id=>document.getElementById(id);
-$('cmds').innerHTML=[['Ingatkan 10 menit lagi untuk minum','Panda melambai dan memunculkan pengingat tepat waktu'],['Ingatkan besok jam 7 pagi olahraga','Tersimpan walau Bamboo ditutup, muncul saat ia menyala'],['Buka notepad','Membuka aplikasi apa pun di menu Start'],['Buka folder unduhan','Membuka folder di File Explorer'],['Cari resep soto di google','Juga bisa “di youtube” dan “di maps”'],['Cek komputer','Menampilkan baterai, RAM, dan sisa disk']].map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('');
-$('faces').innerHTML=['senang','makan','menguap','sedih','gemas','pikir'].map(f=>`<li><img src="img/${f}.webp" width="480" height="480" loading="lazy" alt="">${f==='pikir'?'Berpikir':f[0].toUpperCase()+f.slice(1)}</li>`).join('');
-const panda=$('panda'),log=$('log');let rest;
-const pose=on=>{panda.classList.toggle('side',on);clearTimeout(rest);if(on)rest=setTimeout(()=>pose(false),120000)};
-panda.onclick=()=>pose(!panda.classList.contains('side'));
+const $=id=>document.getElementById(id),panda=$('panda');let rest,turn=0;
+const lines=['Mau cerita?\nAku dengerin, kok. 💚','Sudah minum air\nbelum hari ini?','Istirahat sebentar\njuga boleh. ☕','Hai! 👋\nGimana harimu?'];
+panda.onclick=()=>{panda.classList.add('side');$('talk').textContent=lines[turn++%lines.length];clearTimeout(rest);rest=setTimeout(()=>panda.classList.remove('side'),120000)};
 addEventListener('pointermove',e=>{const r=panda.getBoundingClientRect();let x=(e.clientX-r.left-r.width*.47)/(r.width*.7),y=(e.clientY-r.top-r.height*.4)/(r.height*.7);const f=Math.max(1,Math.hypot(x,y)),a=panda.classList.contains('side')?0:16*Math.PI/180;x/=f;y/=f;
 $('iris').style.transform=`translate(${(x*Math.cos(a)-y*Math.sin(a))*1.5}%,${(x*Math.sin(a)+y*Math.cos(a))*1.35}%)`},{passive:true});
-const say=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';log.append(p);log.scrollTop=log.scrollHeight};
-const talk=[['heart','Mau cerita','Aku dengerin, kok. Ceritakan saja dari mana pun kamu mau. 💚'],['coffee','Istirahat dulu','Boleh banget. Minum air dan lemaskan bahu. ☕\nKapan kamu mau kembali?'],['','Ingatkan 15 menit lagi',()=>{const d=new Date(Date.now()+9e5);return `Siap! Aku ingatkan pukul ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}.`}]];
-for(const [icon,text,reply] of talk){const b=document.createElement('button');if(icon){const i=new Image(20,20);i.src=`img/${icon}.svg`;i.alt='';b.append(i)}b.append(text);b.onclick=()=>{say(text,true);pose(true);setTimeout(()=>say(typeof reply==='function'?reply():reply),450)};$('chips').append(b)}
-log.scrollTop=log.scrollHeight;
-const tick=()=>{const d=new Date();$('clock').innerHTML=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'<br>'+d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})};tick();setInterval(tick,15000);
+const at=()=>{const d=new Date(Date.now()+6e5);return (d.getDate()!==new Date().getDate()?'besok ':'')+'pukul '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
+const cmds=[['Ingatkan 10 menit lagi untuk minum',()=>`Siap! Aku ingatkan ${at()}.\n“minum”`],['Buka notepad',()=>'Oke, Notepad kubuka.'],['Cari resep soto di google',()=>'Hasil pencarian “resep soto” kubuka di browser.'],['Ingatkan besok jam 7 pagi olahraga',()=>'Siap! Aku ingatkan besok pukul 07.00.\n“olahraga”']];
+const show=i=>{$('log').replaceChildren(...[cmds[i][0],cmds[i][1]()].map((t,n)=>{const p=document.createElement('p');p.textContent=t;if(!n)p.className='me';return p}));[...$('list').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
+cmds.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>show(i);$('list').append(b)});show(0);
 }
 </script>
 </body>
