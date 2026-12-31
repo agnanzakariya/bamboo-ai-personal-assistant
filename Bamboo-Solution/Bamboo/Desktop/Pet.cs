@@ -107,7 +107,7 @@ partial class Pet : Form
     Pet(bool check)
     {
         test = check;
-        Text = "Bamboo 5.1";
+        Text = "Bamboo 5.2";
         FormBorderStyle = FormBorderStyle.None;
         ShowInTaskbar = false;
         TopMost = true;
@@ -117,15 +117,21 @@ partial class Pet : Form
         home();
         resizePet(size);
         Bounds = new Rectangle((int)x, (int)y, size, size);
-        menu.Items.Add("Bamboo 5.1").Enabled = false;
+        menu.Items.Add("Bamboo 5.2").Enabled = false;
         setup();
         loadMemory();
         loadPreferences();
         loadReminders();
+        setupAgent();
         welcome();
         menu.Items.Add("Buka obrolan", null, delegate
         {
             openChat();
+        });
+        menu.Items.Add("Pipeline", null, delegate
+        {
+            openChat();
+            pipelinePanel();
         });
         menu.Items.Add("Memori Obsidian", null, delegate
         {
@@ -288,6 +294,7 @@ partial class Pet : Form
         if (recording && now - recAt >= 30)
             finishMic();
         checkReminders();
+        checkPipelines();
         float smooth = 1 - (float)Math.Exp(-dt * 10);
         var look = gaze(p);
         watching = Math.Abs(look.X - gx) + Math.Abs(look.Y - gy) > .02f;

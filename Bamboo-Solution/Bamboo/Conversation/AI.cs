@@ -7,13 +7,14 @@ using System.Web.Script.Serialization;
 using System.Speech.Recognition;
 using System.Speech.Synthesis;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 partial class Pet
 {
-    HttpClient http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(70) };
-    JavaScriptSerializer json = new JavaScriptSerializer();
+    HttpClient http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromMinutes(10) };
+    JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 20000000 };
     List<object> history = new List<object>();
     string rootUrl
     {
@@ -22,17 +23,17 @@ partial class Pet
             return provider == 3 ? "https://api.openai.com/v1/" : provider == 2 ? "http://127.0.0.1:11434/v1/" : "http://127.0.0.1:1234/v1/";
         }
     }
-    async Task<dynamic> request(string route, HttpContent content)
+    async Task<dynamic> request(string route, HttpContent content, CancellationToken token = default(CancellationToken))
     {
         using (var req = new HttpRequestMessage(content == null ? HttpMethod.Get : HttpMethod.Post, route == "inference" && provider != 3 ? "http://127.0.0.1:8080/inference" : rootUrl + route))
         {
             if (provider == 3)
                 req.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", key);
             req.Content = content;
-            using (var r = await http.SendAsync(req))
+            using (var r = await http.SendAsync(req, token))
             {
                 if (!r.IsSuccessStatusCode)
-                    throw new InvalidOperationException("HTTP " + (int)r.StatusCode + " · Periksa model, akses dan kuota.");
+                    throw new HttpFailure((int)r.StatusCode, await r.Content.ReadAsStringAsync());
                 return json.DeserializeObject(await r.Content.ReadAsStringAsync());
             }
         }
@@ -41,41 +42,7 @@ partial class Pet
     {
         if (provider == 0)
             return demo(t);
-        string system = "Kamu Bamboo, panda asisten desktop. Jawab hangat, ringkas, akurat dalam bahasa pengguna, default Indonesia. Gunakan teks biasa. Kamu sendiri tidak bisa menjalankan aksi atau membaca file. Aplikasi menjalankan perintah pengguna seperti “ingatkan 10 menit lagi untuk minum”, “buka notepad”, “cari resep di google” dan “cek komputer”. Jika diminta aksi seperti itu, sarankan kalimatnya dan jangan mengaku sudah melakukannya. Awali dengan satu tag ekspresi sesuai isi: [senang], [sedih] untuk empati, [gemas] hanya untuk candaan, [dadah], [pikir], [makan], [bersin], [menguap], atau [diam]. Usahakan kurang dari 220 karakter kecuali diminta detail." + instructions();
-        if (provider == 4)
-        {
-            var turns = new List<string>();
-            foreach (dynamic past in history)
-                turns.Add((string)past.content);
-            turns.Add(t);
-            string reply = await Claude.Ask(claudeKey, model, system, turns);
-            remember(t, reply);
-            return reply.Trim();
-        }
-        if (model == "")
-        {
-            dynamic list = await request("models", null);
-            if (list["data"].Length == 0)
-                throw new InvalidOperationException("Belum ada model aktif.");
-            model = list["data"][0]["id"];
-        }
-        var msgs = new List<object> { new { role = "system", content = system } };
-        msgs.AddRange(history);
-        var user = new
-        {
-            role = "user",
-            content = t
-        };
-        msgs.Add(user);
-        dynamic result = await request("chat/completions", new StringContent(json.Serialize(new
-        {
-            model = model,
-            messages = msgs,
-            stream = false
-        }), Encoding.UTF8, "application/json"));
-        string text = result["choices"][0]["message"]["content"];
-        remember(t, text);
-        return text.Trim();
+        return await agent(t);
     }
     void remember(string question, string text)
     {
@@ -128,7 +95,7 @@ partial class Pet
     }
     void fail(Exception e)
     {
-        string why = e is InvalidOperationException ? e.Message : e is TaskCanceledException ? "Waktu tunggu habis." : "Cek koneksi AI, model, atau perangkat suara.";
+        string why = halt.IsCancellationRequested ? "Oke, kuhentikan." : e is InvalidOperationException ? e.Message : e is TaskCanceledException ? "Waktu tunggu habis." : "Cek koneksi AI, model, atau perangkat suara.";
         append("Bamboo", why);
         play("sedih");
         say(why);
@@ -166,6 +133,8 @@ partial class Pet
         if (wav == null)
             append("Kamu", t);
         chat.Offer();
+        halt.Dispose();
+        halt = new CancellationTokenSource();
         busy = true;
         enable();
         play("pikir", 5);
@@ -341,6 +310,7 @@ partial class Pet
         if (recorder != null)
             recorder.Dispose();
         silence();
+        stopPipelines();
         http.Dispose();
         bubble.Close();
         chat.Closable = true;

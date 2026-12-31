@@ -7,6 +7,7 @@ Asisten digital berbentuk panda yang duduk di desktop Windows. Bamboo mengingatk
 **[Lihat halaman Bamboo](https://agnanzakariya.github.io/bamboo-ai-personal-assistant/)**
 
 - **Perintah lokal:** "ingatkan 10 menit lagi untuk minum", "buka notepad", "cari resep soto di google", "cek komputer".
+- **Agent dan pipeline:** minta "cek API ini setiap 5 menit", query terjadwal, atau build proyek. Bamboo menyusunnya, meminta persetujuan, lalu menyimpan dan menjalankannya.
 - **Panda yang hidup:** matanya mengikuti kursor, menyamping saat diklik, dan ekspresinya ikut suasana obrolan.
 - **AI pilihanmu:** LM Studio, Ollama, OpenAI, atau Claude. Tanpa AI, perintah lokal tetap berjalan.
 - **Memori opsional:** catatan Markdown yang bisa dibuka di Obsidian. Mati sejak awal.

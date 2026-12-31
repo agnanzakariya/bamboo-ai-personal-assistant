@@ -150,7 +150,7 @@ sealed class ChatWindow : Window
 {
     const double Pad = 28, Tail = 18, Body = 412;
     public readonly TextBox Input = new TextBox { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Foreground = Look.Ink, FontSize = 16, MaxLength = 3000, TextWrapping = TextWrapping.Wrap, MaxHeight = 88, VerticalContentAlignment = VerticalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(0, 4, 0, 5) };
-    public event Action Send, Mic, Voice, Hidden;
+    public event Action Send, Mic, Voice, Hidden, Halt;
     public event Action<string> Picked;
     public bool Closable;
     public string LastMessage = "";
@@ -424,6 +424,13 @@ sealed class ChatWindow : Window
                     dot.BeginAnimation(OpacityProperty, new DoubleAnimation(.25, 1, TimeSpan.FromMilliseconds(420)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, BeginTime = TimeSpan.FromMilliseconds(i * 150) });
                 dots.Children.Add(dot);
             }
+            var halt = Look.Button("Hentikan", delegate
+            {
+                Halt();
+            });
+            halt.FontSize = 13;
+            halt.Padding = new Thickness(10, 0, 4, 2);
+            dots.Children.Add(halt);
             var bubble = new Border { Child = dots, Background = Look.Mint, CornerRadius = new CornerRadius(21), Padding = new Thickness(16, 9, 16, 9), Margin = new Thickness(0, 6, 0, 6), HorizontalAlignment = HorizontalAlignment.Left };
             AutomationProperties.SetName(bubble, "Bamboo sedang berpikir");
             add(bubble);
@@ -456,12 +463,18 @@ sealed class Sheet : Window
         Foreground = Look.Ink;
         Background = (Brush)new BrushConverter().ConvertFromString("#F7F8FF");
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
-        Content = stack;
+        // Tetap bisa digulir di layar kecil.
+        MaxHeight = SystemParameters.WorkArea.Height;
+        Content = new ScrollViewer { Content = stack, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false };
         KeyDown += delegate (object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape)
                 Close();
         };
+    }
+    public void Put(FrameworkElement e, double top)
+    {
+        put(e, top);
     }
     T put<T>(T e, double top) where T : FrameworkElement
     {

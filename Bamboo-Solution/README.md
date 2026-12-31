@@ -1,4 +1,4 @@
-﻿# Bamboo 5.1
+﻿# Bamboo 5.2
 
 Asisten digital berbentuk panda yang tinggal di desktop Windows. Satu project C# untuk .NET Framework 4.8. Panda memakai Windows Forms, sedangkan jendela chat, balon dan dialog memakai WPF. Seluruh antarmuka dibuat lewat kode. Tidak ada berkas Designer. Satu-satunya paket NuGet adalah Anthropic, SDK resmi untuk Claude. Visual Studio memulihkannya otomatis saat build.
 
@@ -50,11 +50,12 @@ Jalankan dua kali di folder yang sama untuk memeriksa persistensi. Uji membuka j
 | --- | --- |
 | Desktop | Pet.cs berisi Main, loop render dan input mouse. UI.cs menghubungkan panda dengan chat dan menyimpan pilihan. ChatWindow.cs berisi jendela chat, balon dan dialog. Assets.cs membaca SVG dan emoji berwarna. |
 | Assistant | Actions.cs berisi perintah Windows: pengingat, buka aplikasi, pencarian dan status komputer. |
+| Automation | Pipeline.cs berisi format pipeline, jadwal dan brankas rahasia. Runner.cs menjalankan langkah. Tools.cs mendaftar alat untuk AI. Agent.cs mengatur percakapan dengan alat, izin dan penjadwal. Panels.cs berisi jendela Pipeline. |
 | Assets | SVG dan karakter dari Bamboo_Chat_Assets.zip, tertanam di dalam EXE. Lapisan lain di folder character dibuat dari bamboo-wave.png. |
 | Animation | Art.cs menggerakkan potongan karakter dan menggambar ekspresi. |
 | Conversation | AI.cs mengelola penyedia AI dan suara. Claude.cs berbicara dengan Claude API. Recorder.cs menangani mikrofon. |
 | Memory | Memory.cs membaca dan menulis Markdown. Behavior.cs mengatur interaksi dan kebiasaan. |
-| Diagnostics | Test.cs memuat pengujian bawaan. |
+| Diagnostics | Test.cs memuat pengujian bawaan. AgentTest.cs menguji agent dan pipeline. |
 | Properties | AssemblyInfo.cs menyimpan metadata versi. |
 
 Jangan menyimpan API key di source code. Gunakan dialog Atur AI atau variabel lingkungan OPENAI_API_KEY dan ANTHROPIC_API_KEY. Untuk Claude, `ant auth login` juga bisa dipakai, lihat https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart.

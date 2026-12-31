@@ -80,6 +80,8 @@ partial class Pet
         bubble.Clicked += openChat;
         chat = new ChatWindow(new[]
         {
+            new Chip(null, "Pipeline", pipelinePanel),
+            new Chip(null, "Koneksi dan rahasia", vaultPanel),
             new Chip(null, "Atur AI", settings),
             new Chip(null, "Memori", memoryPanel),
             new Chip(null, "Daftar pengingat", delegate { send("daftar pengingat"); }),
@@ -89,6 +91,10 @@ partial class Pet
         chat.Input.TextChanged += delegate
         {
             touch();
+        };
+        chat.Halt += delegate
+        {
+            halt.Cancel();
         };
         chat.Mic += toggleMic;
         chat.Picked += send;
@@ -111,6 +117,7 @@ partial class Pet
         if (busy || recording)
             return;
         history.Clear();
+        exposed = false;
         silence();
         chat.Clear();
         welcome();

@@ -282,8 +282,8 @@ partial class Pet
             string results = book.Recall(q, true);
             return "[pikir] " + (results == "" ? "Belum ada catatan yang cocok." : results);
         }
-        if (MemoryBook.Sensitive(text))
-            return "[diam] Aku tidak memproses pesan yang tampaknya memuat rahasia. Coba ulangi tanpa data sensitif.";
+        if (leaks(text))
+            return "[diam] Aku tidak memproses pesan yang tampaknya memuat rahasia. Simpan lewat menu Koneksi dan rahasia, lalu cukup sebut namanya.";
         feel(text);
         if (provider == 0 && Regex.IsMatch(a, @"^(halo|hai|selamat pagi|pagi|hello)[ !,.]*$"))
             return "[dadah] " + hello();

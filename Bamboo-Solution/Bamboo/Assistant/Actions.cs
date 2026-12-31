@@ -74,7 +74,7 @@ static class Clock
     }
 }
 
-// Perintah Windows. Dijalankan hanya dari pesan pengguna, tidak pernah dari jawaban model AI.
+// Perintah Windows yang dibaca langsung dari pesan pengguna. Aksi yang diusulkan model AI lewat Automation/Agent.cs, lengkap dengan izinnya.
 partial class Pet
 {
     readonly List<Reminder> reminders = new List<Reminder>();
@@ -248,7 +248,10 @@ partial class Pet
         string a = text.ToLowerInvariant();
         Match m;
         if (Regex.IsMatch(a, @"^(/bantuan|bantuan|help|(kamu |bamboo )?(bisa|dapat) (apa|ngapain)( aja| saja)?|apa (aja|saja )?yang (bisa )?kamu (bisa|lakukan|bantu).*)$"))
-            return "[senang] Aku bisa bantu:\n• “ingatkan 10 menit lagi untuk minum”\n• “buka notepad” atau “buka folder unduhan”\n• “cari resep soto di google”\n• “cek komputer”\n• “jam berapa sekarang”\n• “ingat bahwa saya suka teh”\n\nTekan Ctrl+Alt+B untuk memanggilku.";
+            return "[senang] Aku bisa bantu:\n• “ingatkan 10 menit lagi untuk minum”\n• “buka notepad” atau “buka folder unduhan”\n• “cari resep soto di google”\n• “cek komputer”\n• “jam berapa sekarang”\n• “ingat bahwa saya suka teh”\n• “daftar pipeline” atau “jalankan pipeline Cek API”\n\nDengan AI terhubung, aku juga bisa menyusun pipeline: “cek https://contoh.com setiap 5 menit, kabari kalau mati”.\n\nTekan Ctrl+Alt+B untuk memanggilku.";
+        string pipeline = pipelineCommand(text);
+        if (pipeline != null)
+            return pipeline;
         if (Regex.IsMatch(a, @"^(/pengingat|(lihat |cek )?(daftar )?pengingat(ku)?( saya| aku)?)$"))
             return listReminders();
         m = Regex.Match(a, @"^(?:hapus|batalkan)\s+(semua\s+)?(?:pengingat|timer|alarm)(?:\s+(?:nomor\s+)?(\d{1,3}))?$");

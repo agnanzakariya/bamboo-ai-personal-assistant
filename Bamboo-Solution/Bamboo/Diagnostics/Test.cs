@@ -43,7 +43,7 @@ partial class Pet
         Verify(await ask("halo") == "[senang] Halo dari Claude" && history.Count == 2, "Claude reply");
         await ask("lagi");
         dynamic sent = json.DeserializeObject(mock.Body);
-        Verify(mock.Path == "api.anthropic.com/v1/messages" && sent["model"] == "claude-opus-5-6" && sent["fallbacks"] == "default" && sent["output_config"]["effort"] == "low", "Claude request");
+        Verify(mock.Path == "api.anthropic.com/v1/messages" && sent["model"] == "claude-opus-5-6" && sent["fallbacks"] == "default" && sent["output_config"]["effort"] == "medium", "Claude request");
         Verify(sent["messages"].Length == 3 && sent["messages"][1]["role"] == "assistant" && sent["messages"][2]["content"] == "lagi" && ((string)sent["system"]).StartsWith("Kamu Bamboo"), "Claude history");
         mock.Reply = mock.Reply.Replace("end_turn", "refusal");
         Verify((await claudeError()).Contains("tidak bisa menjawab") && history.Count == 4, "Claude refusal");
@@ -87,6 +87,7 @@ partial class Pet
                 throw new Exception("STT");
             File.AppendAllText("test.txt", "mock STT OK\n");
             await claudeTests();
+            await agentTests();
             provider = 0;
             whisper = true;
             if (await transcript(wav) != "Halo")
@@ -282,7 +283,7 @@ partial class Pet
             File.AppendAllText("test.txt", "FPS " + (frames - 1) / now + "\n");
             extra();
         }
-        if (done || now > 22)
+        if (done || now > 75)
             BeginInvoke((System.Windows.Forms.MethodInvoker)Close);
     }
 }

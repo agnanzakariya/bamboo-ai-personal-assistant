@@ -1,5 +1,5 @@
 ﻿; Dibuat lewat build.ps1. Memasang untuk pengguna aktif, tanpa hak administrator.
-#define Version "5.1"
+#define Version "5.2"
 #define Site "https://github.com/agnanzakariya/bamboo-ai-personal-assistant"
 #define RunKey "Software\Microsoft\Windows\CurrentVersion\Run"
 
