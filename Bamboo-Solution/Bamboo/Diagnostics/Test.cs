@@ -88,6 +88,7 @@ partial class Pet
             File.AppendAllText("test.txt", "mock STT OK\n");
             await claudeTests();
             await agentTests();
+            await updateTests();
             provider = 0;
             whisper = true;
             if (await transcript(wav) != "Halo")

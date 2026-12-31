@@ -1,0 +1,39 @@
+{
+  "versions": [
+    {
+      "version": "5.3",
+      "date": "2026-12-31",
+      "new": [
+        "Bamboo Info: penjelasan singkat, catatan versi, ukuran program, dan pemakaian RAM.",
+        "Bamboo memeriksa versi baru secara berkala dan memberi tahu kalau ada.",
+        "Tombol Update mengunduh, memeriksa, dan memasang versi baru, lalu membuka Bamboo lagi."
+      ],
+      "fixed": []
+    },
+    {
+      "version": "5.2",
+      "date": "2026-12-31",
+      "new": [
+        "Agent yang menyusun, menyimpan, dan menjadwalkan pipeline.",
+        "Menu Pipeline serta Koneksi dan rahasia.",
+        "Bamboo meminta izin sebelum aksi berisiko."
+      ],
+      "fixed": [
+        "Jawaban dari model lokal yang lambat tidak lagi terputus setelah 70 detik.",
+        "Jawaban yang sedang berjalan bisa dihentikan."
+      ]
+    },
+    {
+      "version": "5.1",
+      "date": "2026-12-31",
+      "new": [
+        "Installer berbahasa Indonesia.",
+        "Bamboo menyala bersama Windows."
+      ],
+      "fixed": [
+        "Panda memegang bambu dengan kedua tangan saat makan.",
+        "Membuka Bamboo yang sudah menyala kini menampilkan obrolannya."
+      ]
+    }
+  ]
+}

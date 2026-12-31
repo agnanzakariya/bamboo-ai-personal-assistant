@@ -10,6 +10,7 @@ Asisten digital berbentuk panda yang duduk di desktop Windows. Bamboo mengingatk
 - **Agent dan pipeline:** minta "cek API ini setiap 5 menit", query terjadwal, atau build proyek. Bamboo menyusunnya, meminta persetujuan, lalu menyimpan dan menjalankannya.
 - **Panda yang hidup:** matanya mengikuti kursor, menyamping saat diklik, dan ekspresinya ikut suasana obrolan.
 - **AI pilihanmu:** LM Studio, Ollama, OpenAI, atau Claude. Tanpa AI, perintah lokal tetap berjalan.
+- **Pembaruan mudah:** Bamboo memberi tahu saat ada versi baru. Cukup klik Update di Bamboo Info.
 - **Memori opsional:** catatan Markdown yang bisa dibuka di Obsidian. Mati sejak awal.
 
 ## Memasang

@@ -69,10 +69,14 @@
     <Compile Include="Desktop\ChatWindow.cs" />
     <Compile Include="Assistant\Actions.cs" />
     <Compile Include="Automation\*.cs" />
+    <Compile Include="Updates\*.cs" />
     <Compile Include="Diagnostics\*.cs" />
     <Content Include="pet.ico" />
     <None Include="App.config" />
     <None Include="Assets\character\bamboo-wave.png" />
+    <EmbeddedResource Include="riwayat.json">
+      <LogicalName>riwayat.json</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Assets\svg\*.svg">
       <LogicalName>svg.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>

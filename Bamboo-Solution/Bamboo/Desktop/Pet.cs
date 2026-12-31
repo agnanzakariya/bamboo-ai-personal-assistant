@@ -107,7 +107,7 @@ partial class Pet : Form
     Pet(bool check)
     {
         test = check;
-        Text = "Bamboo 5.2";
+        Text = "Bamboo " + Release.Say(Release.Current);
         FormBorderStyle = FormBorderStyle.None;
         ShowInTaskbar = false;
         TopMost = true;
@@ -117,12 +117,16 @@ partial class Pet : Form
         home();
         resizePet(size);
         Bounds = new Rectangle((int)x, (int)y, size, size);
-        menu.Items.Add("Bamboo 5.2").Enabled = false;
+        infoItem = menu.Items.Add("Bamboo Info", null, delegate
+        {
+            infoPanel();
+        });
         setup();
         loadMemory();
         loadPreferences();
         loadReminders();
         setupAgent();
+        setupUpdates();
         welcome();
         menu.Items.Add("Buka obrolan", null, delegate
         {
@@ -274,7 +278,12 @@ partial class Pet : Form
         if (test)
             simulate();
         if (frames == 2 && !test)
-            greet();
+        {
+            if (justUpdated)
+                say("🎉 Aku sudah diperbarui ke versi " + Release.Say(Release.Current) + ". Klik untuk melihat yang baru.", 20, infoPanel);
+            else
+                greet();
+        }
         if (now > moodUntil && mood != "tenang")
         {
             mood = "tenang";
@@ -295,6 +304,7 @@ partial class Pet : Form
             finishMic();
         checkReminders();
         checkPipelines();
+        checkUpdates();
         float smooth = 1 - (float)Math.Exp(-dt * 10);
         var look = gaze(p);
         watching = Math.Abs(look.X - gx) + Math.Abs(look.Y - gy) > .02f;
@@ -447,9 +457,9 @@ partial class Pet : Form
                 catch (System.ComponentModel.Win32Exception) { }
     }
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    static void run(bool check)
+    static void run(bool check, bool updated)
     {
-        Application.Run(new Pet(check));
+        Application.Run(new Pet(check) { justUpdated = updated });
     }
     [STAThread]
     static void Main(string[] args)
@@ -465,7 +475,7 @@ partial class Pet : Form
         bool check = args.Length > 0 && args[0] == "--test", first;
         using (new Mutex(true, id + (check ? ".Test" : ""), out first))
             if (first)
-                run(check);
+                run(check, args.Length > 0 && args[0] == "--updated");
             else if (!check)
                 signalRunning("Open");
     }

@@ -12,4 +12,12 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 if ($LASTEXITCODE) { throw 'Build gagal.' }
 & $iscc /Qp "$PSScriptRoot\Bamboo.iss"
 if ($LASTEXITCODE) { throw 'Pembuatan installer gagal.' }
+# Daftar versi untuk website. Salin ke docs\versi.json setelah rilisnya terbit, karena Bamboo langsung mengabarkannya.
+$setup = Get-Item "$PSScriptRoot\Output\Bamboo-Setup.exe"
+$feed = [IO.File]::ReadAllText("$root\Bamboo\riwayat.json") | ConvertFrom-Json
+$latest = $feed.versions[0]
+if ([version]"$($latest.version)" -ne [version](([version](Get-Item "$stage\Bamboo.exe").VersionInfo.FileVersion).ToString($latest.version.Split('.').Count))) { throw 'Versi teratas di riwayat.json tidak sama dengan AssemblyInfo.cs.' }
+$latest | Add-Member size $setup.Length
+$latest | Add-Member sha256 (Get-FileHash $setup).Hash.ToLowerInvariant()
+[IO.File]::WriteAllText("$PSScriptRoot\Output\versi.json", ($feed | ConvertTo-Json -Depth 5))
 Get-FileHash "$PSScriptRoot\Output\Bamboo-Setup.exe" | Select-Object Hash, Path | Format-List

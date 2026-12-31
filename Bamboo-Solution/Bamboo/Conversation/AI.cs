@@ -311,6 +311,9 @@ partial class Pet
             recorder.Dispose();
         silence();
         stopPipelines();
+        updateStop.Cancel();
+        if (info != null)
+            info.Close();
         http.Dispose();
         bubble.Close();
         chat.Closable = true;

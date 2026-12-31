@@ -30,8 +30,10 @@ partial class Pet
     {
         return new System.Windows.Rect(r.X / dpi, r.Y / dpi, r.Width / dpi, r.Height / dpi);
     }
-    void say(string t, double seconds = 9)
+    Action bubbleClick;
+    void say(string t, double seconds = 9, Action click = null)
     {
+        bubbleClick = click;
         bubble.Set(t);
         hideAt = now + seconds;
         // Jika chat terbuka, pesannya sudah terlihat di sana.
@@ -77,7 +79,10 @@ partial class Pet
     void setup()
     {
         bubble = new Bubble();
-        bubble.Clicked += openChat;
+        bubble.Clicked += delegate
+        {
+            (bubbleClick ?? openChat)();
+        };
         chat = new ChatWindow(new[]
         {
             new Chip(null, "Pipeline", pipelinePanel),
@@ -85,7 +90,8 @@ partial class Pet
             new Chip(null, "Atur AI", settings),
             new Chip(null, "Memori", memoryPanel),
             new Chip(null, "Daftar pengingat", delegate { send("daftar pengingat"); }),
-            new Chip(null, "Bersihkan obrolan", clearChat)
+            new Chip(null, "Bersihkan obrolan", clearChat),
+            new Chip(null, "Bamboo Info", infoPanel)
         });
         chat.Send += submit;
         chat.Input.TextChanged += delegate
@@ -137,7 +143,7 @@ partial class Pet
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(preferences));
-            File.WriteAllLines(preferences, new[] { provider.ToString(), model, whisper.ToString(), reading.ToString(), size.ToString() });
+            File.WriteAllLines(preferences, new[] { provider.ToString(), model, whisper.ToString(), reading.ToString(), size.ToString(), autoUpdate.ToString() });
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { append("Pengaturan", "Pilihan belum bisa disimpan."); }
     }
@@ -156,6 +162,7 @@ partial class Pet
             }
             whisper = s[2] == "True";
             reading = s[3] == "True";
+            autoUpdate = s.Length < 6 || s[5] == "True";
             if (n >= 100 && n <= 1200)
             {
                 resizePet(n);

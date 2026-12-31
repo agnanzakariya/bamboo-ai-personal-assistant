@@ -1,5 +1,11 @@
 ﻿; Dibuat lewat build.ps1. Memasang untuk pengguna aktif, tanpa hak administrator.
-#define Version "5.2"
+; Nomor versi dibaca dari Bamboo.exe, jadi cukup diubah di AssemblyInfo.cs.
+#define Major
+#define Minor
+#define Patch
+#define Build
+#expr GetVersionComponents("Output\app\Bamboo.exe", Major, Minor, Patch, Build)
+#define Version Str(Major) + "." + Str(Minor) + (Patch > 0 ? "." + Str(Patch) : "")
 #define Site "https://github.com/agnanzakariya/bamboo-ai-personal-assistant"
 #define RunKey "Software\Microsoft\Windows\CurrentVersion\Run"
 
@@ -96,10 +102,22 @@ Root: HKCU; Subkey: "{#RunKey}"; ValueType: none; ValueName: "Bamboo"; Flags: de
 
 [Run]
 Filename: "{app}\Bamboo.exe"; Description: "Buka Bamboo sekarang"; Flags: nowait postinstall skipifsilent
+; Dari tombol Update di Bamboo Info: buka lagi setelah selesai.
+Filename: "{app}\Bamboo.exe"; Parameters: "--updated"; Flags: nowait; Check: Updating
 
 [Code]
 var
-  Asked: Boolean;
+  Asked, Stopped, Installed: Boolean;
+
+function Updating: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/UPDATE') = 0 then
+      Result := True;
+end;
 
 function InitializeSetup: Boolean;
 begin
@@ -134,9 +152,25 @@ begin
     ExtractTemporaryFile('Bamboo.exe');
     Exec(ExpandConstant('{tmp}\Bamboo.exe'), '--quit', '', SW_HIDE, ewWaitUntilTerminated, Code);
     Sleep(300);
-    if CheckForMutexes('Bamboo.Desktop.Companion') then
+    Stopped := not CheckForMutexes('Bamboo.Desktop.Companion');
+    if not Stopped then
       Result := 'Bamboo versi lama masih berjalan. Klik kanan pandanya, pilih Keluar, lalu klik Kembali dan coba lagi.';
   end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    Installed := True;
+end;
+
+{ Kalau pembaruan gagal di tengah jalan, nyalakan lagi Bamboo yang lama. }
+procedure DeinitializeSetup;
+var
+  Code: Integer;
+begin
+  if Updating and Stopped and not Installed then
+    Exec(ExpandConstant('{app}\Bamboo.exe'), '', '', SW_SHOWNORMAL, ewNoWait, Code);
 end;
 
 function InitializeUninstall: Boolean;

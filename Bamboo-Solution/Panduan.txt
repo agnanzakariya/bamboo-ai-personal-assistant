@@ -1,4 +1,4 @@
-﻿BAMBOO 5.2   |   Asisten digital di desktop
+﻿BAMBOO 5.3   |   Asisten digital di desktop
 Windows 10/11 · .NET Framework 4.8 · Tanpa tanda tangan digital. Dipasang per pengguna, tanpa hak administrator
 
 Jalankan Bamboo-Setup.exe dan ikuti langkahnya. Bamboo langsung menyala setiap kali Windows dimulai. Untuk mematikannya, klik kanan panda lalu hapus centang Jalankan saat Windows mulai. Untuk menghapus Bamboo, buka Pengaturan Windows, Aplikasi, lalu pilih Bamboo. Klik panda atau tekan Ctrl+Alt+B untuk membuka chat. Seret untuk memindahkannya. Panda duduk tegak, menyamping setelah diklik, dan tegak lagi setelah 2 menit tanpa kegiatan. Atur AI, Memori dan Bersihkan obrolan ada di tombol titik tiga. Ikon speaker mengatur pembacaan jawaban.
@@ -30,6 +30,11 @@ Jadwal: setiap 5 menit, setiap 2 jam, setiap hari jam 08.00, hari kerja jam 8 da
 Izin: membuka aplikasi serta membaca web, file, folder, dan database langsung jalan. Menjalankan perintah, menulis file, mengirim data, dan mengubah database selalu bertanya dulu. Pipeline diperlihatkan utuh sebelum disimpan. Setelah disetujui, pipeline berjalan tanpa bertanya, dan izinnya gugur begitu langkah atau jadwalnya berubah. Perintah berjalan dengan hak akun Windows-mu, jadi baca isinya sebelum menyetujui. Tombol Hentikan muncul selama Bamboo bekerja.
 Kata sandi database dan token disimpan lewat titik tiga, Koneksi dan rahasia. Isinya dienkripsi Windows untuk akunmu di %LOCALAPPDATA%\Bamboo4\rahasia.dat dan tidak dikirim ke AI. Di pipeline tulis {{rahasia.nama}}. Hasil query hanya dikirim ke AI cloud bila kamu mengizinkannya pada koneksi itu. PostgreSQL memerlukan driver psqlODBC 64-bit.
 File pipeline dan 100 hasil terakhirnya ada di %LOCALAPPDATA%\Bamboo4\pipeline sebagai teks biasa. API key AI tidak disimpan, jadi langkah ai yang terjadwal memerlukan model lokal atau variabel lingkungan API key.
+
+BAMBOO INFO DAN PEMBARUAN
+Klik kanan panda lalu pilih Bamboo Info, atau buka lewat titik tiga di obrolan. Isinya penjelasan singkat, versi yang terpasang, catatan hal baru dan perbaikan, ukuran program, serta pemakaian RAM Bamboo dan laptop.
+Selama menyala dan tersambung internet, Bamboo memeriksa versi baru setiap 10 menit. Kalau ada, panda memberi tahu. Klik balonnya untuk membuka Bamboo Info, lalu klik Update. Bamboo mengunduh installer resmi dari GitHub, mencocokkan SHA-256-nya, memasangnya, lalu terbuka lagi sendiri. Tidak ada yang dipasang sebelum kamu mengklik Update. Saat mode fokus, kabarnya ditunda.
+Pemeriksaan hanya mengambil daftar versi dari github.io. Data kamu tidak dikirim. Untuk mematikannya, hapus centang Periksa versi baru secara otomatis.
 
 MEMORI
 1. Klik titik tiga lalu Memori. Pilih Documents\Bamboo Vault untuk ruang pribadi atau pilih folder utama vault Obsidian yang sudah ada.
